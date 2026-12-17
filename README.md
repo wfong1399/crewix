@@ -1,46 +1,74 @@
-# Crewix Free
+# Crewix
 
-**Version: 1.0.0-rc319**
+**可自架的多 Agent 系統，一次運行多個 AI 助理。**
 
-Crewix Free is the standalone single-host edition: one supervisor + up to 3 crew agents (4 agents total), each agent with 5 local ports (msg/ack/app/sched/watch).
+Crewix 是一套部署在自有主機（Linux／Ubuntu VM）上的多 Agent 協調架構：一個 supervisor 加最多三個 crew agent，每個 agent 擁有五個本地埠（訊息、確認、應用、排程、監控）；所有資料留在自己的機器，不經第三方雲端。適合以本地 LLM（DeepSeek 等）自架個人助理、自動化工作流程及跨機器協作的用戶。
 
-## Download
+[下載](#下載) · [安裝](#安裝) · [架構設計](#架構設計) · [授權](#授權)
 
-| Artifact | Where | Size | SHA256 |
+---
+
+## 重點
+
+- **自架自持**：整套系統運行於自己的機器，資料不外流，支援本地 LLM API。
+- **多 Agent 協調**：一個 supervisor 加最多 3 個 crew agent；跨機器可使用 A2A 通訊協定。
+- **三層記憶**：對話流、蒸餾、中期記憶，並可配合 Brainix 擴展至五層。
+- **多渠道接入**：可接入 Telegram、企業微信、微信等渠道。
+- **單機一鍵安裝**：ISO 全新安裝，或使用 `.run` 套件原地升級。
+
+## 架構設計
+
+![Crewix 架構](docs/architecture.svg)
+
+```
+        ┌─────────────────────────┐
+        │        supervisor       │   協調／排程／監控
+        └───────────┬─────────────┘
+        ┌────────────┼─────────────┐
+   ┌────┴───┐  ┌─────┴───┐  ┌──────┴────┐
+   │ agent A│  │ agent B │  │ agent C   │   最多 3 個
+   └────────┘  └─────────┘  └───────────┘
+   每個 agent：5 個本地埠（msg / ack / app / sched / watch）
+```
+
+跨機器協作使用 A2A（Agent-to-Agent）協定；每個 agent 綁定一個通訊頻道及一個 LLM provider。
+
+## 下載
+
+| 項目 | 來源 | 大小 | SHA256 |
 |---|---|---|---|
-| Full installer ISO | https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso | 3,584,067,584 bytes | `1a19080ce0b6b424e785e5430463926651483280aa8e04c1293a6a31d23c7228` |
-| Upgrade / slim install `.run` | GitHub Release assets (`v1.0.0-rc319`) | 10,521,741 bytes | `520b7251d0caf47fdbe8e4f8a37a328b04e6bef03f49ff1953be22cab4c084fc` |
-| Checksums | https://downloads.crewix.dev/SHA256SUMS and release `SHA256SUMS_rc319_github_public` |  |  |
-
-ISO > 2 GB, so it is hosted on the R2 download mirror (`downloads.crewix.dev`); GitHub hosts the smaller `.run` package and checksums.
-
-Verify before installing:
+| 完整安裝 ISO | https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso | 3,584,067,584 B | `1a19080ce0b6b424e785e5430463926651483280aa8e04c1293a6a31d23c7228` |
+| 升級／精簡 `.run` | [GitHub Release v1.0.0-rc319](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run) | 10,521,741 B | `520b7251d0caf47fdbe8e4f8a37a328b04e6bef03f49ff1953be22cab4c084fc` |
+| 總校驗和 | https://downloads.crewix.dev/SHA256SUMS | — | — |
 
 ```bash
+# 安裝前先校驗
 sha256sum -c SHA256SUMS
 ```
 
-## Install (ISO, recommended for a clean machine)
+ISO 超過 2 GB，存放於 R2 下載鏡像（downloads.crewix.dev）；GitHub 則提供較小的 `.run` 套件及校驗和。
 
-1. Boot the machine/VM from the ISO and open the setup wizard: `http://<host-ip>:8080/`
-2. Page 1 — OS setting: set root password, SSH ON/OFF, Save and Confirm
-3. Page 2 — Crewix setting: your name and dashboard password
-4. Page 3 — Agent setting: first agent (must be `supervisor`) — name, role/about, LLM provider/model/API key, communication channel
-5. Wait for installer to finish (running log window), then open the Dashboard: `http://<host-ip>:24080/`
-6. Add more agents with **+ New Agent** (max 3 crew agents in Free); each Telegram agent needs its own bot token.
+## 安裝
 
-## Requirements
+**ISO（建議全新機器）：**
 
-- Linux host / VM (Ubuntu-based autoinstall ISO), 4 CPU / 4 GB RAM recommended
-- Internet access for LLM API and channel (Telegram/WeCom/WeChat as configured)
-- Model API key (any OpenAI-compatible endpoint supported by the wizard)
+1. 以 ISO 開機，開啟設置精靈 `http://<host-ip>:8080/`
+2. 第一頁：OS 設定，設定 root 密碼、SSH 開關，儲存並確認
+3. 第二頁：Crewix 設定，輸入你的名字及 Dashboard 密碼
+4. 第三頁：Agent 設定，建立第一個 agent（必須為 `supervisor`），設定名稱、角色、LLM provider 及頻道
+5. 等待安裝完成，開啟 Dashboard `http://<host-ip>:24080/`
+6. 使用 **+ New Agent** 新增 agent（Free 版最多 3 個 crew agent）；每個 Telegram agent 需使用自己的 bot token
 
-## First contact
+**系統需求：** Linux／Ubuntu VM，建議 4 CPU／4 GB RAM；需要連網（LLM API 及訊息渠道）；一個 OpenAI 相容的模型 API key。
 
-On first contact the supervisor asks whether you want optional capabilities installed: OCR, STT (speech-to-text), TTS (text-to-speech). These are optional; the supervisor installs them system-wide for all local agents after you confirm.
+首次與 supervisor 對話時，supervisor 會詢問是否安裝可選能力：OCR、STT（語音轉文字）、TTS（文字轉語音）。
 
-## License / usage
+## 授權
 
-Crewix Free is provided for evaluation and standalone use. For multi-machine / Pro features contact Crewix.
+本專案採用 **Apache License 2.0**，全文見 [LICENSE](LICENSE)。Crewix Free 為單機版：一個 supervisor 加最多三個 crew agent；多機／Pro 功能請聯絡 Crewix。
 
-Downloads: https://downloads.crewix.dev/
+## 連結
+
+- 下載首頁：https://downloads.crewix.dev/index.html
+- GitHub Releases：https://github.com/wfong1399/crewix/releases
+- 產品查詢：Crewix

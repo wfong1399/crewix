@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewix — 可自架的多 Agent 系統</title>
+<meta name="description" content="Crewix 讓多個 AI 助理在你的主機上協作：一個 supervisor 帶領最多 3 個 agent，資料自己掌握，支援本地 LLM 與多渠道接入。單機一鍵安裝。">
+<style>
+  :root { color-scheme: dark; --bg:#070d18; --panel:#0f1a2f; --line:#233554; --text:#e8eef8; --muted:#98a8c2; --teal:#2dd4bf; --cyan:#22d3ee; --mint:#a7f3d0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:radial-gradient(1200px 600px at 80% -10%, #12324a 0%, transparent 55%), radial-gradient(900px 500px at -10% 30%, #12302d 0%, transparent 50%), var(--bg); color:var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; line-height:1.65; }
+  a { color:var(--cyan); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header { padding:26px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px; font-size:20px; color:var(--text); }
+  .logo { width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,var(--teal),var(--cyan)); display:inline-flex; align-items:center; justify-content:center; color:#04222b; font-weight:900; box-shadow:0 8px 24px rgba(34,211,238,.25); }
+  nav { display:flex; gap:20px; flex-wrap:wrap; font-size:14px; color:var(--muted); }
+  nav a { color:var(--muted); }
+  nav a:hover { color:var(--text); }
+  .hero { padding:56px 0 34px; display:grid; grid-template-columns:1.15fr .85fr; gap:42px; align-items:center; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(15,26,47,.65); color:var(--mint); font-size:13px; letter-spacing:.2px; }
+  h1 { font-size:clamp(36px, 6vw, 64px); line-height:1.12; margin:18px 0 16px; letter-spacing:-1px; }
+  .grad { background:linear-gradient(100deg,var(--mint),var(--teal) 45%,var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:var(--muted); font-size:clamp(16px, 2vw, 19px); max-width:620px; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:13px 18px; border-radius:12px; font-weight:700; font-size:15px; border:1px solid transparent; }
+  .btn.primary { background:linear-gradient(135deg,var(--teal),var(--cyan)); color:#04222b; box-shadow:0 12px 30px rgba(34,211,238,.22); }
+  .btn.secondary { background:rgba(15,26,47,.8); border-color:var(--line); color:var(--text); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .checksum { margin-top:14px; font-size:13px; color:var(--muted); }
+  .panel { border:1px solid var(--line); border-radius:20px; background:linear-gradient(180deg,rgba(15,26,47,.92),rgba(9,17,31,.92)); box-shadow:0 24px 60px rgba(0,0,0,.35); overflow:hidden; }
+  .panel-inner { padding:24px; }
+  .term { background:#07101f; border:1px solid #1b2b47; border-radius:14px; padding:16px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; color:#c7d2fe; overflow:auto; }
+  .term .cmd { color:var(--mint); }
+  .term .ok { color:var(--teal); }
+  .hero-card h3 { margin:0 0 12px; font-size:17px; }
+  .hero-card p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .ports { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0; }
+  .port { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; padding:5px 9px; border-radius:8px; border:1px solid #2a3f61; color:#cfe8ff; background:#0b172a; }
+  section { padding:34px 0; }
+  h2 { font-size:clamp(24px, 3.4vw, 34px); margin:0 0 10px; letter-spacing:-.4px; }
+  .lead { color:var(--muted); max-width:760px; margin:0 0 24px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { border:1px solid var(--line); border-radius:18px; padding:22px; background:rgba(15,26,47,.62); }
+  .card .ico { width:40px; height:40px; border-radius:12px; background:rgba(34,211,238,.12); border:1px solid rgba(34,211,238,.25); display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:var(--mint); font-size:20px; }
+  .card h3 { margin:0 0 8px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  .arch { border:1px solid var(--line); border-radius:20px; background:rgba(15,26,47,.55); padding:26px; }
+  .sup { width:min(360px,100%); margin:0 auto; text-align:center; padding:16px; border-radius:16px; background:linear-gradient(135deg,var(--teal),var(--cyan)); color:#04222b; }
+  .sup strong { display:block; font-size:20px; }
+  .sup span { font-size:13px; font-weight:600; opacity:.8; }
+  .connector { height:26px; width:2px; background:#3a547b; margin:0 auto; }
+  .agents { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; width:100%; }
+  .agent { border:1px solid #2c4264; border-radius:14px; padding:16px; background:#0b172a; text-align:center; }
+  .agent strong { display:block; font-size:16px; margin-bottom:6px; }
+  .agent span { color:var(--muted); font-size:12px; }
+  .steps { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; counter-reset:step; }
+  .step { border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:rgba(15,26,47,.55); display:flex; gap:14px; align-items:flex-start; }
+  .num { flex:0 0 30px; height:30px; border-radius:999px; background:rgba(45,212,191,.14); border:1px solid rgba(45,212,191,.35); color:var(--mint); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+  .step p { margin:0; font-size:14px; color:var(--muted); }
+  .step b { color:var(--text); display:block; margin-bottom:2px; font-size:15px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color:#d8e6ff; word-break:break-all; }
+  blockquote { margin:22px 0 0; border-left:3px solid var(--teal); padding:10px 16px; color:var(--muted); background:rgba(15,26,47,.5); border-radius:0 12px 12px 0; }
+  footer { border-top:1px solid var(--line); margin-top:30px; padding:26px 0 40px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  @media (max-width: 860px) { .hero { grid-template-columns:1fr; padding-top:26px; } .grid3 { grid-template-columns:1fr; } .steps { grid-template-columns:1fr; } .agents { grid-template-columns:1fr; } nav { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/index.html"><span class="logo">C</span> Crewix</a>
+    <nav>
+      <a href="#features">重點</a>
+      <a href="#architecture">架構</a>
+      <a href="#download">下載</a>
+      <a href="#install">安裝</a>
+      <a href="https://github.com/wfong1399/crewix">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-top:28px">
+      <div>
+        <span class="eyebrow">Crewix Free · v1.0.0-rc319</span>
+        <h1>架你自己的<br><span class="grad">AI 助理叢林</span></h1>
+        <p class="sub">Crewix 讓多個 AI 助理在你的主機上協作：一個 supervisor 帶領最多 3 個 agent，資料自己掌握，支援本地 LLM 與多渠道接入。單機一鍵安裝。</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run">↓ 下載 .run（10.5 MB）</a>
+          <a class="btn secondary" href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso">↓ 下載 ISO（3.6 GB）</a>
+        </div>
+        <p class="checksum"><a href="https://downloads.crewix.dev/SHA256SUMS">SHA256 先校驗再安裝 →</a></p>
+      </div>
+      <div class="panel hero-card">
+        <div class="panel-inner">
+          <h3>一套系統，五個本地埠</h3>
+          <p>每個 agent 獨立運行，擁有訊息、確認、應用、排程、監控五個本地埠；Dashboard 集中管理。</p>
+          <div class="term">
+<span class="cmd">$</span> curl -I https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso<br>
+<span class="ok">HTTP/2 200</span> · 3,584,067,584 bytes<br><br>
+<span class="cmd">$</span> sha256sum -c SHA256SUMS<br>
+<span class="ok">crewix-installer-1.0.0-rc319.iso: OK</span>
+          </div>
+          <div class="ports"><span class="port">msg 24000+s</span><span class="port">ack 24010+s</span><span class="port">app 24020+s</span><span class="port">sched 24030+s</span><span class="port">watch 24040+s</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>為自架而生</h2>
+      <p class="lead">由安裝、記憶、模型到訊息渠道，全部運行在你的機器上；無需把資料交給第三方。</p>
+      <div class="grid3">
+        <div class="card"><div class="ico">◆</div><h3>自架自持</h3><p>整套系統運行於自己的機器，資料不外流；支援本地 LLM API 及雲端模型。</p></div>
+        <div class="card"><div class="ico">◈</div><h3>多 Agent 協作</h3><p>supervisor 負責排程與監控，crew agent 分工執行；跨機器可使用 A2A 協定。</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>一鍵安裝</h3><p>ISO 全新安裝或 .run 原地升級；建議 4 CPU／4 GB RAM，開機精靈逐步設定。</p></div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>架構設計</h2>
+      <p class="lead">一個 supervisor 加最多三個 crew agent；每個 agent 有獨立人格、記憶及五個本地埠。</p>
+      <div class="arch">
+        <div class="sup"><strong>supervisor</strong><span>協調 · 排程 · 監控 · 預設 root 管理</span></div>
+        <div class="connector"></div>
+        <div class="agents">
+          <div class="agent"><strong>crew agent A</strong><span>msg / ack / app / sched / watch</span></div>
+          <div class="agent"><strong>crew agent B</strong><span>msg / ack / app / sched / watch</span></div>
+          <div class="agent"><strong>crew agent C</strong><span>msg / ack / app / sched / watch</span></div>
+        </div>
+        <blockquote>三層記憶：對話流、蒸餾、中期記憶；可接入 Telegram、企業微信、微信等渠道；支援本地 LLM 與雲端 OpenAI 相容 API。</blockquote>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>下載</h2>
+      <p class="lead">ISO 超過 2 GB，存放於下載鏡像；GitHub 提供較小的 .run 套件及校驗和。</p>
+      <div class="panel"><div class="panel-inner">
+        <table>
+          <thead><tr><th>項目</th><th>來源</th><th>大小</th></tr></thead>
+          <tbody>
+            <tr><td>完整安裝 ISO</td><td><a href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso">crewix-installer-1.0.0-rc319.iso</a></td><td>3,584,067,584 B</td></tr>
+            <tr><td>升級／精簡 .run</td><td><a href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run">crewix-upgrade-1.0.0-rc319.run</a></td><td>10,521,741 B</td></tr>
+            <tr><td>總校驗和</td><td><a href="https://downloads.crewix.dev/SHA256SUMS">SHA256SUMS</a></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </section>
+
+    <section id="install">
+      <h2>安裝</h2>
+      <p class="lead">以 ISO 開機後，按設置精靈完成三步；完成後開啟 Dashboard 即可使用。</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><p><b>OS 設定</b>設定 root 密碼、SSH 開關，儲存並確認。</p></div>
+        <div class="step"><div class="num">2</div><p><b>Crewix 設定</b>輸入你的名字及 Dashboard 密碼。</p></div>
+        <div class="step"><div class="num">3</div><p><b>建立 supervisor</b>設定名稱、角色、LLM provider 及訊息渠道。</p></div>
+        <div class="step"><div class="num">4</div><p><b>開始使用</b>開啟 Dashboard，使用 + New Agent 新增最多三個 crew agent。</p></div>
+      </div>
+      <blockquote>冷機安裝 rc=0 · crewix-doctor 全綠 · Telegram／企業微信接入可用</blockquote>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Crewix · Apache License 2.0 · <a href="https://github.com/wfong1399/crewix">GitHub</a></span>
+    <span>下載首頁：downloads.crewix.dev</span>
+  </footer>
+</div>
+</body>
+</html>
