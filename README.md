@@ -10,7 +10,7 @@ Crewix Free is the standalone single-host edition: one supervisor + up to 3 crew
 |---|---|---|---|
 | Full installer ISO | https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso | 3,584,067,584 bytes | `1a19080ce0b6b424e785e5430463926651483280aa8e04c1293a6a31d23c7228` |
 | Upgrade / slim install `.run` | GitHub Release assets (`v1.0.0-rc319`) | 10,521,741 bytes | `520b7251d0caf47fdbe8e4f8a37a328b04e6bef03f49ff1953be22cab4c084fc` |
-| Checksums | https://downloads.crewix.dev/SHA256SUMS and release `SHA256SUMS` |  |  |
+| Checksums | https://downloads.crewix.dev/SHA256SUMS and release `SHA256SUMS_rc319_github_public` |  |  |
 
 ISO > 2 GB, so it is hosted on the R2 download mirror (`downloads.crewix.dev`); GitHub hosts the smaller `.run` package and checksums.
 
