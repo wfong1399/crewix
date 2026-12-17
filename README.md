@@ -69,6 +69,7 @@ This project is licensed under the **Apache License 2.0**; see [LICENSE](LICENSE
 
 ## Links
 
-- Download portal: https://downloads.crewix.dev/index.html
+- Company website: https://www.testatt.net
+- Technical support: helpdesk@testatt.net
+- Download portal: https://downloads.crewix.dev/
 - GitHub Releases: https://github.com/wfong1399/crewix/releases
-- Product enquiries: Crewix
