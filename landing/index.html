@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crewix — 可自架的多 Agent 系統</title>
-<meta name="description" content="Crewix 讓多個 AI 助理在你的主機上協作：一個 supervisor 帶領最多 3 個 agent，資料自己掌握，支援本地 LLM 與多渠道接入。單機一鍵安裝。">
+<title>Crewix — Self-hosted Multi-Agent System</title>
+<meta name="description" content="Crewix lets multiple AI assistants work together on your own machine: one supervisor leads up to three agents, your data stays with you, with local LLMs and multi-channel support. One-step single-host install.">
 <style>
   :root { color-scheme: dark; --bg:#070d18; --panel:#0f1a2f; --line:#233554; --text:#e8eef8; --muted:#98a8c2; --teal:#2dd4bf; --cyan:#22d3ee; --mint:#a7f3d0; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin:0; background:radial-gradient(1200px 600px at 80% -10%, #12324a 0%, transparent 55%), radial-gradient(900px 500px at -10% 30%, #12302d 0%, transparent 50%), var(--bg); color:var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; line-height:1.65; }
+  body { margin:0; background:radial-gradient(1200px 600px at 80% -10%, #12324a 0%, transparent 55%), radial-gradient(900px 500px at -10% 30%, #12302d 0%, transparent 50%), var(--bg); color:var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif; line-height:1.65; }
   a { color:var(--cyan); text-decoration:none; }
   a:hover { text-decoration:underline; }
   .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
@@ -56,7 +56,7 @@
   .agent { border:1px solid #2c4264; border-radius:14px; padding:16px; background:#0b172a; text-align:center; }
   .agent strong { display:block; font-size:16px; margin-bottom:6px; }
   .agent span { color:var(--muted); font-size:12px; }
-  .steps { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; counter-reset:step; }
+  .steps { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
   .step { border:1px solid var(--line); border-radius:14px; padding:16px 18px; background:rgba(15,26,47,.55); display:flex; gap:14px; align-items:flex-start; }
   .num { flex:0 0 30px; height:30px; border-radius:999px; background:rgba(45,212,191,.14); border:1px solid rgba(45,212,191,.35); color:var(--mint); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
   .step p { margin:0; font-size:14px; color:var(--muted); }
@@ -75,10 +75,10 @@
   <header>
     <a class="brand" href="/index.html"><span class="logo">C</span> Crewix</a>
     <nav>
-      <a href="#features">重點</a>
-      <a href="#architecture">架構</a>
-      <a href="#download">下載</a>
-      <a href="#install">安裝</a>
+      <a href="#features">Highlights</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#download">Download</a>
+      <a href="#install">Install</a>
       <a href="https://github.com/wfong1399/crewix">GitHub</a>
     </nav>
   </header>
@@ -87,18 +87,18 @@
     <section class="hero" style="padding-top:28px">
       <div>
         <span class="eyebrow">Crewix Free · v1.0.0-rc319</span>
-        <h1>架你自己的<br><span class="grad">AI 助理叢林</span></h1>
-        <p class="sub">Crewix 讓多個 AI 助理在你的主機上協作：一個 supervisor 帶領最多 3 個 agent，資料自己掌握，支援本地 LLM 與多渠道接入。單機一鍵安裝。</p>
+        <h1>Grow your own<br><span class="grad">grove of AI assistants</span></h1>
+        <p class="sub">Crewix lets multiple AI assistants work together on your own machine: one supervisor leads up to three agents, your data stays with you, and local LLMs and multiple messaging channels are supported. One-step single-host install.</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run">↓ 下載 .run（10.5 MB）</a>
-          <a class="btn secondary" href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso">↓ 下載 ISO（3.6 GB）</a>
+          <a class="btn primary" href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run">↓ Download .run (10.5 MB)</a>
+          <a class="btn secondary" href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso">↓ Download ISO (3.6 GB)</a>
         </div>
-        <p class="checksum"><a href="https://downloads.crewix.dev/SHA256SUMS">SHA256 先校驗再安裝 →</a></p>
+        <p class="checksum"><a href="https://downloads.crewix.dev/SHA256SUMS">Verify SHA256 before installing →</a></p>
       </div>
       <div class="panel hero-card">
         <div class="panel-inner">
-          <h3>一套系統，五個本地埠</h3>
-          <p>每個 agent 獨立運行，擁有訊息、確認、應用、排程、監控五個本地埠；Dashboard 集中管理。</p>
+          <h3>One system. Five local ports per agent.</h3>
+          <p>Every agent runs independently with five local ports — message, ack, app, scheduler, watch — managed from one Dashboard.</p>
           <div class="term">
 <span class="cmd">$</span> curl -I https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso<br>
 <span class="ok">HTTP/2 200</span> · 3,584,067,584 bytes<br><br>
@@ -111,61 +111,61 @@
     </section>
 
     <section id="features">
-      <h2>為自架而生</h2>
-      <p class="lead">由安裝、記憶、模型到訊息渠道，全部運行在你的機器上；無需把資料交給第三方。</p>
+      <h2>Built to run on your own machine</h2>
+      <p class="lead">From installation and memory to models and messaging channels, everything runs on your host — no need to hand your data to a third party.</p>
       <div class="grid3">
-        <div class="card"><div class="ico">◆</div><h3>自架自持</h3><p>整套系統運行於自己的機器，資料不外流；支援本地 LLM API 及雲端模型。</p></div>
-        <div class="card"><div class="ico">◈</div><h3>多 Agent 協作</h3><p>supervisor 負責排程與監控，crew agent 分工執行；跨機器可使用 A2A 協定。</p></div>
-        <div class="card"><div class="ico">⚡</div><h3>一鍵安裝</h3><p>ISO 全新安裝或 .run 原地升級；建議 4 CPU／4 GB RAM，開機精靈逐步設定。</p></div>
+        <div class="card"><div class="ico">◆</div><h3>Self-hosted</h3><p>The whole system runs on your machine and data stays with you; local and cloud LLM APIs are supported.</p></div>
+        <div class="card"><div class="ico">◈</div><h3>Multi-agent coordination</h3><p>The supervisor schedules and monitors; crew agents execute in parallel. Machines can collaborate over A2A.</p></div>
+        <div class="card"><div class="ico">⚡</div><h3>One-step install</h3><p>Fresh install from ISO or in-place upgrade with .run. 4 CPU / 4 GB RAM recommended; the setup wizard walks you through it.</p></div>
       </div>
     </section>
 
     <section id="architecture">
-      <h2>架構設計</h2>
-      <p class="lead">一個 supervisor 加最多三個 crew agent；每個 agent 有獨立人格、記憶及五個本地埠。</p>
+      <h2>Architecture</h2>
+      <p class="lead">One supervisor plus up to three crew agents. Each agent has its own persona, memory, and five local ports.</p>
       <div class="arch">
-        <div class="sup"><strong>supervisor</strong><span>協調 · 排程 · 監控 · 預設 root 管理</span></div>
+        <div class="sup"><strong>supervisor</strong><span>coordination · scheduling · monitoring · root by default</span></div>
         <div class="connector"></div>
         <div class="agents">
           <div class="agent"><strong>crew agent A</strong><span>msg / ack / app / sched / watch</span></div>
           <div class="agent"><strong>crew agent B</strong><span>msg / ack / app / sched / watch</span></div>
           <div class="agent"><strong>crew agent C</strong><span>msg / ack / app / sched / watch</span></div>
         </div>
-        <blockquote>三層記憶：對話流、蒸餾、中期記憶；可接入 Telegram、企業微信、微信等渠道；支援本地 LLM 與雲端 OpenAI 相容 API。</blockquote>
+        <blockquote>Three memory layers: conversation stream, distillation, and mid-term memory. Connect Telegram, WeCom, WeChat, and other channels; use local LLMs or a cloud OpenAI-compatible API.</blockquote>
       </div>
     </section>
 
     <section id="download">
-      <h2>下載</h2>
-      <p class="lead">ISO 超過 2 GB，存放於下載鏡像；GitHub 提供較小的 .run 套件及校驗和。</p>
+      <h2>Download</h2>
+      <p class="lead">The ISO is larger than 2 GB and hosted on the download mirror. GitHub provides the smaller .run package and checksums.</p>
       <div class="panel"><div class="panel-inner">
         <table>
-          <thead><tr><th>項目</th><th>來源</th><th>大小</th></tr></thead>
+          <thead><tr><th>Item</th><th>Source</th><th>Size</th></tr></thead>
           <tbody>
-            <tr><td>完整安裝 ISO</td><td><a href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso">crewix-installer-1.0.0-rc319.iso</a></td><td>3,584,067,584 B</td></tr>
-            <tr><td>升級／精簡 .run</td><td><a href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run">crewix-upgrade-1.0.0-rc319.run</a></td><td>10,521,741 B</td></tr>
-            <tr><td>總校驗和</td><td><a href="https://downloads.crewix.dev/SHA256SUMS">SHA256SUMS</a></td><td>—</td></tr>
+            <tr><td>Full installer ISO</td><td><a href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso">crewix-installer-1.0.0-rc319.iso</a></td><td>3,584,067,584 B</td></tr>
+            <tr><td>Upgrade / slim .run</td><td><a href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run">crewix-upgrade-1.0.0-rc319.run</a></td><td>10,521,741 B</td></tr>
+            <tr><td>Checksums</td><td><a href="https://downloads.crewix.dev/SHA256SUMS">SHA256SUMS</a></td><td>—</td></tr>
           </tbody>
         </table>
       </div></div>
     </section>
 
     <section id="install">
-      <h2>安裝</h2>
-      <p class="lead">以 ISO 開機後，按設置精靈完成三步；完成後開啟 Dashboard 即可使用。</p>
+      <h2>Install</h2>
+      <p class="lead">Boot from the ISO and complete the setup wizard in three steps; then open the Dashboard.</p>
       <div class="steps">
-        <div class="step"><div class="num">1</div><p><b>OS 設定</b>設定 root 密碼、SSH 開關，儲存並確認。</p></div>
-        <div class="step"><div class="num">2</div><p><b>Crewix 設定</b>輸入你的名字及 Dashboard 密碼。</p></div>
-        <div class="step"><div class="num">3</div><p><b>建立 supervisor</b>設定名稱、角色、LLM provider 及訊息渠道。</p></div>
-        <div class="step"><div class="num">4</div><p><b>開始使用</b>開啟 Dashboard，使用 + New Agent 新增最多三個 crew agent。</p></div>
+        <div class="step"><div class="num">1</div><p><b>OS settings</b>Set the root password and SSH toggle, then Save and Confirm.</p></div>
+        <div class="step"><div class="num">2</div><p><b>Crewix settings</b>Enter your name and the Dashboard password.</p></div>
+        <div class="step"><div class="num">3</div><p><b>Create the supervisor</b>Set its name, role, LLM provider, and messaging channel.</p></div>
+        <div class="step"><div class="num">4</div><p><b>Start using it</b>Open the Dashboard and use + New Agent to add up to three crew agents.</p></div>
       </div>
-      <blockquote>冷機安裝 rc=0 · crewix-doctor 全綠 · Telegram／企業微信接入可用</blockquote>
+      <blockquote>Cold install rc=0 · crewix-doctor all green · Telegram and WeCom channels connected</blockquote>
     </section>
   </main>
 
   <footer>
     <span>© 2026 Crewix · Apache License 2.0 · <a href="https://github.com/wfong1399/crewix">GitHub</a></span>
-    <span>下載首頁：downloads.crewix.dev</span>
+    <span>Download portal: downloads.crewix.dev</span>
   </footer>
 </div>
 </body>
