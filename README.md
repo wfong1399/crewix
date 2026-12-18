@@ -10,6 +10,8 @@
 
 [**↓ Download full ISO (3.6 GB) — fresh install**](https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso) · [**↑ Upgrade .run (10.5 MB) — existing install**](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run) · [Architecture](#architecture)
 
+⭐ **If Crewix is useful, star the repo — it helps other self-hosters find it.**
+
 > **Repository scope:** this is the **release and documentation repository** for Crewix Free (installers, checksums, release notes and docs). Source code is not published here. For source or licensing questions, contact **helpdesk@testatt.net**.
 
 **Verified release:** rc319 cold install `rc=0` · `crewix-doctor` PASS 28 / 0 FAIL · SHA256SUMS published · Apache-2.0
