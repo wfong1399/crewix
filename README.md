@@ -2,11 +2,21 @@
 
 **A self-hosted multi-agent system. Run multiple AI assistants on your own machine.**
 
-Crewix is a multi-agent orchestration architecture that runs on your own host (Linux / Ubuntu VM): one supervisor plus up to three crew agents, each with five local ports (message, ack, app, scheduler, watch). All data stays on your machine, with no third-party cloud dependency. It is built for people who want to self-host personal assistants, automate workflows, and collaborate across machines with local or cloud LLMs (such as DeepSeek).
+[![Release](https://img.shields.io/github/v/release/wfong1399/crewix?style=flat-square)](https://github.com/wfong1399/crewix/releases)
+[![Downloads](https://img.shields.io/github/downloads/wfong1399/crewix/total?style=flat-square)](https://github.com/wfong1399/crewix/releases)
+[![License](https://img.shields.io/github/license/wfong1399/crewix?style=flat-square)](LICENSE)
 
-[Download](#download) · [Quick start](#quick-start) · [Architecture](#architecture) · [FAQ](#faq) · [License](#license)
+[**↓ Download full ISO (3.6 GB) — fresh install**](https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso) · [**↑ Upgrade .run (10.5 MB) — existing install**](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run) · [Architecture](#architecture)
 
-![Crewix landing page](docs/demo/01_landing_desktop.png)
+**One-line upgrade (Ubuntu, existing install):**
+
+```bash
+curl -fsSL https://downloads.crewix.dev/install.sh | sudo sh
+```
+
+Crewix runs on your own host (Linux / Ubuntu VM): one supervisor plus up to three crew agents, each with five local ports (message, ack, app, scheduler, watch). All data stays on your machine, with no third-party cloud dependency. Built for people who want to self-host personal assistants, automate workflows, and collaborate across machines with local or cloud LLMs (such as DeepSeek).
+
+Checksums: https://downloads.crewix.dev/SHA256SUMS · Prefer manual download? See [Download](#download).
 
 ---
 
