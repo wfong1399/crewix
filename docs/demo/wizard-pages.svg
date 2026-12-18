@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540"><style>.bg{fill:#070d18}.card{fill:#0f1a2f;stroke:#233554;stroke-width:2}.title{fill:#e8eef8;font:700 26px -apple-system,Segoe UI,Arial}.h{fill:#a7f3d0;font:700 22px -apple-system,Segoe UI,Arial}.t{fill:#e8eef8;font:600 18px -apple-system,Segoe UI,Arial}.m{fill:#98a8c2;font:15px -apple-system,Segoe UI,Arial}.acc{fill:#2dd4bf}.arr{stroke:#2dd4bf;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<rect class="bg" width="1200" height="540"/><text class="title" x="40" y="48">Setup wizard — three pages (rc319)</text>
+<rect class="card" x="30" y="80" width="360" height="390" rx="16"/><text class="h" x="55" y="120">Page 1 · OS settings</text>
+<text class="t" x="55" y="165">Root password</text><text class="m" x="55" y="190">Set the host root password.</text>
+<text class="t" x="55" y="235">SSH</text><text class="m" x="55" y="260">Enable or disable SSH access.</text>
+<text class="t" x="55" y="315">Save &amp; Confirm</text><text class="m" x="55" y="340">Confirm and continue.</text>
+<text class="m" x="55" y="425">First-run setup: http://&lt;host-ip&gt;:8080/</text>
+<rect class="card" x="420" y="80" width="360" height="390" rx="16"/><text class="h" x="445" y="120">Page 2 · Crewix settings</text>
+<text class="t" x="445" y="165">Your name</text><text class="m" x="445" y="190">Owner name shown in Crewix.</text>
+<text class="t" x="445" y="235">Dashboard password</text><text class="m" x="445" y="260">Password for the Dashboard.</text>
+<text class="t" x="445" y="315">Continue</text><text class="m" x="445" y="340">Saves immediately; safe on disconnect.</text>
+<text class="m" x="445" y="425">Console &amp; Dashboard use your password.</text>
+<rect class="card" x="810" y="80" width="360" height="390" rx="16"/><text class="h" x="835" y="120">Page 3 · Agent settings</text>
+<text class="t" x="835" y="158">First agent = supervisor</text>
+<text class="m" x="835" y="183">Name; job title (preset or Others)</text>
+<text class="t" x="835" y="223">LLM provider</text><text class="m" x="835" y="248">Provider / URL / API key</text><text class="m" x="835" y="271">Load Model → Save and Test</text>
+<text class="t" x="835" y="311">Communication channel</text><text class="m" x="835" y="336">Choose channel and fill key fields</text>
+<text class="m" x="835" y="376">Build Agent → installer log</text>
+</svg>

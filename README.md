@@ -124,4 +124,4 @@ This project is licensed under the **Apache License 2.0**; see [LICENSE](LICENSE
 - Technical support: helpdesk@testatt.net
 - Download portal: https://downloads.crewix.dev/
 - GitHub Releases: https://github.com/wfong1399/crewix/releases
-- Documentation: [Quick start](docs/QUICKSTART.md) · [FAQ](docs/FAQ.md)
+- Documentation: [Illustrated installation guide](docs/INSTALLATION_GUIDE.md) · [Technical specification](docs/TECHNICAL_SPEC.md) · [Why Crewix Pro](docs/WHY_CREWIX_PRO.md) · [Quick start](docs/QUICKSTART.md) · [FAQ](docs/FAQ.md)
