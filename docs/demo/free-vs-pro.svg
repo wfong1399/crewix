@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560"><style>.bg{fill:#070d18}.card{fill:#0f1a2f;stroke:#233554;stroke-width:2}.title{fill:#e8eef8;font:700 26px -apple-system,Segoe UI,Arial}.h{fill:#a7f3d0;font:700 22px -apple-system,Segoe UI,Arial}.t{fill:#e8eef8;font:600 18px -apple-system,Segoe UI,Arial}.m{fill:#98a8c2;font:15px -apple-system,Segoe UI,Arial}.acc{fill:#2dd4bf}.arr{stroke:#2dd4bf;stroke-width:3;fill:none;marker-end:url(#a)}</style>
+<rect class="bg" width="1200" height="560"/><text class="title" x="40" y="48">Crewix Free vs Crewix Pro</text>
+<rect class="card" x="30" y="80" width="540" height="430" rx="18"/><rect class="card" x="630" y="80" width="540" height="430" rx="18" style="stroke:#2dd4bf"/>
+<text class="h" x="60" y="125">Crewix Free</text><text class="m" x="60" y="150">single host · start here</text>
+<text class="t" x="60" y="195">1 supervisor + up to 3 crew agents</text>
+<text class="t" x="60" y="235">Single machine / single IP</text>
+<text class="t" x="60" y="275">1:1 Chat + Agent setting dashboard</text>
+<text class="t" x="60" y="315">Local storage</text>
+<text class="t" x="60" y="355">3 memory layers: raw / distilled / mid-term</text>
+<text class="t" x="60" y="395">Apache-2.0 · no license needed</text>
+<text class="m" x="60" y="465">Best when one host and a small team are enough.</text>
+<text class="h" x="660" y="125">Crewix Pro</text><text class="m" x="660" y="150">grow from one host to a small cluster</text>
+<text class="t" x="660" y="195">1 supervisor + up to 7 crew agents (8 total)</text>
+<text class="t" x="660" y="235">Multi-host A2A on the same /24 LAN</text>
+<text class="t" x="660" y="275">Multi-agent meeting + cluster dashboard</text>
+<text class="t" x="660" y="315">Optional shared AgentNAS storage</text>
+<text class="t" x="660" y="355">3 memory layers (5 layers with Brainix)</text>
+<text class="t" x="660" y="395">Offline signed license · one per machine_id</text>
+<text class="m" x="660" y="465">Same security, backup, doctor and fail-loud rules as Free.</text>
+</svg>

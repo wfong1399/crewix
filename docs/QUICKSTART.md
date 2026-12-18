@@ -1,5 +1,7 @@
 # Crewix Quick Start
 
+For a step-by-step version with screenshots, see the [Illustrated installation guide](INSTALLATION_GUIDE.md).
+
 ## 1. Verify the download
 
 ```bash
