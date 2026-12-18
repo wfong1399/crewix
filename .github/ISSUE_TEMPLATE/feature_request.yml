@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an improvement for Crewix Free
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested solution
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Crewix version
+      placeholder: "1.0.0-rc319"
+    validations:
+      required: true

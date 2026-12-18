@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report (private)
+    url: mailto:helpdesk@testatt.net?subject=%5BSECURITY%5D%20Crewix%20report
+    about: Report vulnerabilities privately. Do not post exploit details publicly.
+  - name: Support and questions
+    url: https://github.com/wfong1399/crewix/discussions
+    about: Ask questions and discuss Crewix with the community.
+  - name: Pro / licensing enquiry
+    url: mailto:helpdesk@testatt.net?subject=Crewix%20Pro%20enquiry
+    about: Contact us about Pro, multi-host and licensing.
