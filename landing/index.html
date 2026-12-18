@@ -66,6 +66,17 @@
   th { color:var(--muted); font-weight:600; font-size:13px; }
   code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color:#d8e6ff; word-break:break-all; }
   blockquote { margin:22px 0 0; border-left:3px solid var(--teal); padding:10px 16px; color:var(--muted); background:rgba(15,26,47,.5); border-radius:0 12px 12px 0; }
+  .demo { border:1px solid var(--line); border-radius:20px; overflow:hidden; background:#07101f; }
+  .demo img { display:block; width:100%; height:auto; }
+  .demo-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; align-items:start; }
+  .shot { border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#07101f; }
+  .shot img { display:block; width:100%; height:auto; }
+  .caption { color:var(--muted); font-size:13px; margin:10px 2px 0; }
+  details { border:1px solid var(--line); border-radius:14px; padding:14px 18px; background:rgba(15,26,47,.55); margin-bottom:10px; }
+  details summary { cursor:pointer; font-weight:700; color:var(--text); }
+  details p { color:var(--muted); margin:10px 0 2px; font-size:14px; }
+  .contact-cta { border:1px solid var(--line); border-radius:18px; padding:22px; background:linear-gradient(135deg,rgba(45,212,191,.10),rgba(34,211,238,.05)); display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  @media (max-width: 860px) { .demo-grid { grid-template-columns:1fr; } }
   footer { border-top:1px solid var(--line); margin-top:30px; padding:26px 0 40px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   @media (max-width: 860px) { .hero { grid-template-columns:1fr; padding-top:26px; } .grid3 { grid-template-columns:1fr; } .steps { grid-template-columns:1fr; } .agents { grid-template-columns:1fr; } nav { display:none; } }
 </style>
@@ -76,9 +87,11 @@
     <a class="brand" href="/index.html"><span class="logo">C</span> Crewix</a>
     <nav>
       <a href="#features">Highlights</a>
+      <a href="#demo">Demo</a>
       <a href="#architecture">Architecture</a>
       <a href="#download">Download</a>
       <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/wfong1399/crewix">GitHub</a>
     </nav>
   </header>
@@ -90,10 +103,10 @@
         <h1>Grow your own<br><span class="grad">grove of AI assistants</span></h1>
         <p class="sub">Crewix lets multiple AI assistants work together on your own machine: one supervisor leads up to three agents, your data stays with you, and local LLMs and multiple messaging channels are supported. One-step single-host install.</p>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run">↓ Download .run (10.5 MB)</a>
-          <a class="btn secondary" href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso">↓ Download ISO (3.6 GB)</a>
+          <a class="btn primary" href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso?utm_source=landing&amp;utm_medium=cta&amp;utm_content=iso">↓ Download ISO (3.6 GB) — fresh install</a>
+          <a class="btn secondary" href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run?utm_source=landing&amp;utm_medium=cta&amp;utm_content=run">Upgrade .run (10.5 MB) — existing install</a>
         </div>
-        <p class="checksum"><a href="https://downloads.crewix.dev/SHA256SUMS">Verify SHA256 before installing →</a></p>
+        <p class="checksum"><a href="https://downloads.crewix.dev/SHA256SUMS?utm_source=landing&amp;utm_medium=cta&amp;utm_content=checksums">Verify SHA256 before installing →</a></p>
       </div>
       <div class="panel hero-card">
         <div class="panel-inner">
@@ -106,6 +119,21 @@
 <span class="ok">crewix-installer-1.0.0-rc319.iso: OK</span>
           </div>
           <div class="ports"><span class="port">msg 24000+s</span><span class="port">ack 24010+s</span><span class="port">app 24020+s</span><span class="port">sched 24030+s</span><span class="port">watch 24040+s</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <h2>See it running</h2>
+      <p class="lead">From the download page to a live local Dashboard: install once, then run your agents from one place.</p>
+      <div class="demo-grid">
+        <div>
+          <div class="demo"><img src="/assets/crewix-demo.gif" alt="Crewix product demo"></div>
+          <p class="caption">Quick product demo: landing page → Dashboard → agent settings.</p>
+        </div>
+        <div>
+          <div class="shot"><img src="/assets/dashboard.png" alt="Crewix Dashboard with supervisor and crew agent"></div>
+          <p class="caption">Crewix Free Dashboard: one supervisor + crew agents, chat and settings in one window.</p>
         </div>
       </div>
     </section>
@@ -142,9 +170,9 @@
         <table>
           <thead><tr><th>Item</th><th>Source</th><th>Size</th></tr></thead>
           <tbody>
-            <tr><td>Full installer ISO</td><td><a href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso">crewix-installer-1.0.0-rc319.iso</a></td><td>3,584,067,584 B</td></tr>
-            <tr><td>Upgrade / slim .run</td><td><a href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run">crewix-upgrade-1.0.0-rc319.run</a></td><td>10,521,741 B</td></tr>
-            <tr><td>Checksums</td><td><a href="https://downloads.crewix.dev/SHA256SUMS">SHA256SUMS</a></td><td>—</td></tr>
+            <tr><td>Full installer ISO — fresh install</td><td><a href="https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso?utm_source=landing&amp;utm_medium=table&amp;utm_content=iso">crewix-installer-1.0.0-rc319.iso</a></td><td>3,584,067,584 B</td></tr>
+            <tr><td>Upgrade .run — existing install only</td><td><a href="https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run?utm_source=landing&amp;utm_medium=table&amp;utm_content=run">crewix-upgrade-1.0.0-rc319.run</a></td><td>10,521,741 B</td></tr>
+            <tr><td>Checksums</td><td><a href="https://downloads.crewix.dev/SHA256SUMS?utm_source=landing&amp;utm_medium=table&amp;utm_content=checksums">SHA256SUMS</a></td><td>—</td></tr>
           </tbody>
         </table>
       </div></div>
@@ -160,6 +188,38 @@
         <div class="step"><div class="num">4</div><p><b>Start using it</b>Open the Dashboard and use + New Agent to add up to three crew agents.</p></div>
       </div>
       <blockquote>Cold install rc=0 · crewix-doctor all green · Telegram and WeCom channels connected</blockquote>
+      <p class="checksum">Fresh machine? Use the ISO. Already running Crewix? Use the <code>sudo sh crewix-upgrade-1.0.0-rc319.run</code> upgrade package. Full checklist: <a href="https://github.com/wfong1399/crewix/blob/main/docs/QUICKSTART.md">Quick start</a>.</p>
+    </section>
+
+    <section id="pro">
+      <h2>Free vs Pro</h2>
+      <p class="lead">Crewix Free covers one host, one supervisor and up to three crew agents. Pro adds more agents, multi-host options and the extended five-layer Brainix memory.</p>
+      <div class="panel"><div class="panel-inner">
+        <table>
+          <thead><tr><th>Feature</th><th>Free</th><th>Pro</th></tr></thead>
+          <tbody>
+            <tr><td>Single-host deployment</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Agents per host</td><td>1 supervisor + up to 3 crew</td><td>More agents / multi-host</td></tr>
+            <tr><td>Local LLM + cloud API</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Telegram / WeCom / WeChat</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Memory layers</td><td>3 layers</td><td>5 layers with Brainix</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">Pro or licensing enquiry: <a href="mailto:helpdesk@testatt.net">helpdesk@testatt.net</a></p>
+      </div></div>
+    </section>
+    <section id="faq">
+      <h2>FAQ</h2>
+      <p class="lead">Short answers before you download. Full FAQ: <a href="https://github.com/wfong1399/crewix/blob/main/docs/FAQ.md">docs/FAQ.md</a>.</p>
+      <details open><summary>Which file should I download?</summary><p>Fresh machine: use the full installer ISO (3.6 GB). Already running Crewix: use the .run upgrade package (10.5 MB).</p></details>
+      <details><summary>What do I need to run Crewix?</summary><p>A Linux / Ubuntu VM with 4 CPU / 4 GB RAM recommended, internet access, and an OpenAI-compatible API key.</p></details>
+      <details><summary>Can I use a local LLM?</summary><p>Yes. Crewix supports local OpenAI-compatible endpoints and cloud APIs.</p></details>
+      <details><summary>How many agents are included in Free?</summary><p>One supervisor plus up to three crew agents.</p></details>
+      <details><summary>Where do I get help?</summary><p>Email technical support at <a href="mailto:helpdesk@testatt.net">helpdesk@testatt.net</a>.</p></details>
+      <div class="contact-cta" style="margin-top:18px">
+        <div><strong>Need help or interested in Pro?</strong><br><span class="caption">Our team can help with installation, licensing and multi-host setups.</span></div>
+        <a class="btn primary" href="mailto:helpdesk@testatt.net?subject=Crewix%20enquiry">Contact helpdesk@testatt.net</a>
+      </div>
     </section>
   </main>
 
