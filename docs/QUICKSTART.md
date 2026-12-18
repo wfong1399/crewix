@@ -29,11 +29,19 @@ On first contact the supervisor asks whether to install OCR, STT (speech-to-text
 
 ## 5. Upgrade an existing installation
 
+One-line upgrade (downloads the pinned `.run`, verifies its SHA256, then runs it):
+
+```bash
+curl -fsSL https://downloads.crewix.dev/install.sh | sudo sh
+```
+
+Manual upgrade:
+
 ```bash
 sudo sh crewix-upgrade-1.0.0-rc319.run
 ```
 
-The `.run` package is an in-place upgrade for an existing Crewix host; it is not a fresh install.
+The `.run` package is an in-place upgrade for an existing Crewix host; it is not a fresh install. Fresh machines should start from the ISO.
 
 ## 6. Verify health
 
