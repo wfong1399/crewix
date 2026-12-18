@@ -4,7 +4,9 @@
 
 Crewix is a multi-agent orchestration architecture that runs on your own host (Linux / Ubuntu VM): one supervisor plus up to three crew agents, each with five local ports (message, ack, app, scheduler, watch). All data stays on your machine, with no third-party cloud dependency. It is built for people who want to self-host personal assistants, automate workflows, and collaborate across machines with local or cloud LLMs (such as DeepSeek).
 
-[Download](#download) · [Install](#install) · [Architecture](#architecture) · [License](#license)
+[Download](#download) · [Quick start](#quick-start) · [Architecture](#architecture) · [FAQ](#faq) · [License](#license)
+
+![Crewix landing page](docs/demo/01_landing_desktop.png)
 
 ---
 
@@ -15,6 +17,12 @@ Crewix is a multi-agent orchestration architecture that runs on your own host (L
 - **Three memory layers**: conversation stream, distillation, and mid-term memory; Brainix can extend this to five layers.
 - **Multi-channel**: Telegram, WeCom (Enterprise WeChat), and WeChat are supported.
 - **One-step single-host install**: fresh install from ISO, or in-place upgrade with the `.run` package.
+
+## Demo
+
+![Crewix quick demo](docs/demo/10_demo_preview.gif)
+
+![Crewix dashboard](docs/demo/05_dashboard.png)
 
 ## Architecture
 
@@ -35,22 +43,22 @@ Cross-machine collaboration uses the A2A (Agent-to-Agent) protocol. Each agent i
 
 ## Download
 
-| Item | Source | Size | SHA256 |
-|---|---|---|---|
-| Full installer ISO | https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso | 3,584,067,584 B | `1a19080ce0b6b424e785e5430463926651483280aa8e04c1293a6a31d23c7228` |
-| Upgrade / slim `.run` | [GitHub Release v1.0.0-rc319](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run) | 10,521,741 B | `520b7251d0caf47fdbe8e4f8a37a328b04e6bef03f49ff1953be22cab4c084fc` |
-| Checksums | https://downloads.crewix.dev/SHA256SUMS | — | — |
+| Item | Use | Source | Size | SHA256 |
+|---|---|---|---|---|
+| Full installer ISO | **Fresh install** (recommended) | https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso | 3,584,067,584 B | `1a19080ce0b6b424e785e5430463926651483280aa8e04c1293a6a31d23c7228` |
+| Upgrade `.run` | **Existing installation** only | [GitHub Release v1.0.0-rc319](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run) | 10,521,741 B | `520b7251d0caf47fdbe8e4f8a37a328b04e6bef03f49ff1953be22cab4c084fc` |
+| Checksums | Verify before install | https://downloads.crewix.dev/SHA256SUMS | — | — |
 
 ```bash
 # Verify before installing
 sha256sum -c SHA256SUMS
 ```
 
-The ISO is larger than 2 GB, so it is hosted on the R2 download mirror (downloads.crewix.dev). GitHub hosts the smaller `.run` package and checksums.
+The ISO is larger than 2 GB, so it is hosted on the R2 download mirror (downloads.crewix.dev). GitHub hosts the smaller upgrade package and checksums. The `.run` file upgrades an existing Crewix host; fresh machines should start from the ISO.
 
-## Install
+## Quick start
 
-**ISO (recommended for a fresh machine):**
+**Fresh machine (ISO, about 5 minutes after boot):**
 
 1. Boot from the ISO and open the setup wizard: `http://<host-ip>:8080/`
 2. Page 1: OS settings — set the root password and SSH toggle, then Save and Confirm
@@ -59,9 +67,42 @@ The ISO is larger than 2 GB, so it is hosted on the R2 download mirror (download
 5. Wait for installation to finish, then open the Dashboard: `http://<host-ip>:24080/`
 6. Use **+ New Agent** to add agents (Free edition supports up to 3 crew agents); each Telegram agent needs its own bot token
 
+**Existing installation (`.run`):**
+
+```bash
+sudo sh crewix-upgrade-1.0.0-rc319.run
+```
+
 **Requirements:** Linux / Ubuntu VM, 4 CPU / 4 GB RAM recommended; internet access (LLM API and messaging channels); an OpenAI-compatible model API key.
 
-On first contact, the supervisor asks whether you want optional capabilities installed: OCR, STT (speech-to-text), and TTS (text-to-speech).
+See [docs/QUICKSTART.md](docs/QUICKSTART.md) for the detailed checklist.
+
+## Free vs Pro
+
+| Feature | Free | Pro |
+|---|---|---|
+| Single-host deployment | Yes | Yes |
+| Agents per host | 1 supervisor + up to 3 crew agents | More agents / multi-host options |
+| Local LLM and cloud API | Yes | Yes |
+| Telegram / WeCom / WeChat | Yes | Yes |
+| Memory layers | 3 layers | Extends to 5 layers with Brainix |
+| Multi-host cluster | — | Available on request |
+
+For Pro or licensing enquiries: helpdesk@testatt.net
+
+## FAQ
+
+**What do I need to run Crewix?** A Linux / Ubuntu VM with 4 CPU / 4 GB RAM recommended, internet access, and an OpenAI-compatible API key.
+
+**Which file should I download?** Use the full ISO for a fresh machine. Use the `.run` package only to upgrade an existing Crewix installation.
+
+**Can I use a local LLM?** Yes. Crewix supports local LLM endpoints as well as cloud OpenAI-compatible APIs.
+
+**Does my data leave the machine?** The system runs on your host and keeps its data there. Model calls follow the provider you configure.
+
+**Is source code included in this repository?** This repository is the release and documentation site for Crewix Free; it hosts installers, checksums and docs. For source or licensing questions, contact helpdesk@testatt.net.
+
+**Where do I get help?** Contact technical support at helpdesk@testatt.net — see the [FAQ](docs/FAQ.md) for common questions.
 
 ## License
 
@@ -73,3 +114,4 @@ This project is licensed under the **Apache License 2.0**; see [LICENSE](LICENSE
 - Technical support: helpdesk@testatt.net
 - Download portal: https://downloads.crewix.dev/
 - GitHub Releases: https://github.com/wfong1399/crewix/releases
+- Documentation: [Quick start](docs/QUICKSTART.md) · [FAQ](docs/FAQ.md)
