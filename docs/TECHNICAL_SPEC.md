@@ -155,6 +155,7 @@ The first agent created by the setup wizard is the supervisor. Each agent has it
 | Full ISO `crewix-installer-1.0.0-rc319.iso` | Fresh machine | 3,584,067,584 B |
 | Upgrade `.run` `crewix-upgrade-1.0.0-rc319.run` | Existing Crewix host only | 10,521,741 B |
 | `https://downloads.crewix.dev/install.sh` | One-line upgrade wrapper for existing hosts | downloads and verifies `.run` |
+| Prebuilt VM image `crewix-free-1.0.0-rc319.qcow2` | Fresh machine via import (Proxmox / KVM / libvirt) | 3,320,578,048 B |
 
 Checksums are published at `https://downloads.crewix.dev/SHA256SUMS`. The ISO is hosted on R2 because it exceeds GitHub's 2 GiB per-asset limit.
 

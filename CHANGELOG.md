@@ -8,6 +8,7 @@ All notable changes to Crewix Free release artifacts and documentation.
 - Final PATH sync in the installer: every shipped tool is linked under `/usr/local/bin` after installation (fixes missing command links on a cold install, including doctor, alert, send, distill, listen, speak, local-registry and accept).
 
 ### Added
+- Prebuilt VM image `crewix-free-1.0.0-rc319.qcow2` (3.09 GiB compressed qcow2, boots to fresh setup wizard; SHA256 `f6f458e1b3f2868dc797400c052284efad2ac5c8cea1d10c04645172ae7f308d`), with Proxmox / QEMU / libvirt import instructions in `docs/PREBUILT_VM.md`.
 - Illustrated installation guide (`docs/INSTALLATION_GUIDE.md`), technical specification (`docs/TECHNICAL_SPEC.md`) and Pro upgrade guide (`docs/WHY_CREWIX_PRO.md`).
 - Quick start (`docs/QUICKSTART.md`) and FAQ (`docs/FAQ.md`).
 - One-line upgrade helper at `https://downloads.crewix.dev/install.sh` (existing installations only; downloads and verifies the pinned `.run`).

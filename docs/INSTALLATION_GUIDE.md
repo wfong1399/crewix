@@ -6,7 +6,7 @@
 
 This guide walks through a fresh installation of Crewix Free from the full installer ISO, from download to first chat. It also covers the upgrade path for an existing Crewix host and the checks to run before you call it done.
 
-> **Which file do I need?** Use the **full installer ISO** for a fresh machine. Use **`.run` or `install.sh`** only to upgrade a machine that already runs Crewix. `.run` is not a fresh installer.
+> **Which file do I need?** Use the **full installer ISO** for a fresh machine, or import the **prebuilt VM image (qcow2)** if you prefer not to run the installer. Use **`.run` or `install.sh`** only to upgrade a machine that already runs Crewix. `.run` is not a fresh installer.
 
 ![Crewix Free fresh install flow](demo/install-flow.svg)
 
@@ -46,6 +46,10 @@ The ISO SHA256 is:
 ```
 
 If the checksum does not match, delete the file and download it again. Do not boot a mismatched image.
+
+### Option B — Prebuilt VM image (qcow2)
+
+If you prefer a ready-boot disk, download `crewix-free-1.0.0-rc319.qcow2` from https://downloads.crewix.dev/ and import it as a 4 vCPU / 4 GB RAM VM disk. It boots to the same setup wizard at `http://<host-ip>:8080/`. See [PREBUILT_VM.md](PREBUILT_VM.md) for Proxmox, QEMU/KVM and libvirt import steps.
 
 ## 3. Create the VM and boot from the ISO
 
