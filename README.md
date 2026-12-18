@@ -48,6 +48,10 @@ Read [Why Crewix Pro](docs/WHY_CREWIX_PRO.md) for the upgrade paths and [Technic
 
 ## Demo
 
+🎬 **[Watch the 30-second demo (MP4)](https://downloads.crewix.dev/assets/crewix-demo-30s.mp4)**
+
+[![Crewix 30-second demo](docs/demo/crewix-demo-30s-poster.jpg)](https://downloads.crewix.dev/assets/crewix-demo-30s.mp4)
+
 ![Crewix quick demo](docs/demo/10_demo_preview.gif)
 
 ![Crewix dashboard](docs/demo/05_dashboard.png)
