@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a problem with Crewix Free
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Never include API keys, bot tokens, passwords or other secrets. Mask log excerpts before posting."
+  - type: input
+    id: version
+    attributes:
+      label: Crewix version
+      description: "Output of the version check or release name, e.g. 1.0.0-rc319"
+      placeholder: "1.0.0-rc319"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Install / upgrade method
+      options:
+        - Full installer ISO (fresh install)
+        - .run package (existing install upgrade)
+        - install.sh (existing install upgrade)
+        - Other / unsure
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Host environment
+      description: "OS, VM or hardware, CPU/RAM/disk, browser if UI-related"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: false
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / error text
+      description: Exact error message or log excerpt with secrets masked.
+    validations:
+      required: true
+  - type: checkboxes
+    id: secrets
+    attributes:
+      label: Secrets check
+      options:
+        - label: "I confirm I have not included passwords, API keys or bot tokens."
+          required: true
