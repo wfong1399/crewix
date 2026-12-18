@@ -100,7 +100,7 @@ Move to Crewix Pro when any of these is true:
 
 ## How to upgrade
 
-1. Contact **helpdesk@testatt.net** with your host count, required agent count and whether you need shared AgentNAS.
+1. Email **helpdesk@testatt.net** with subject **`Crewix Pro waitlist`** (or `Crewix Pro enquiry`) and tell us your company, host count, required agent count, use case and whether you need shared AgentNAS.
 2. Receive the Pro package (binary + private module) and the offline license file bound to each machine's `machine_id`.
 3. Install the Pro dashboard package; existing Free agents and data remain.
 4. Verify with your normal checks (`crewix-doctor`, `crewix-uniform check`).
