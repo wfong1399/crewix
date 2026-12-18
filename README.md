@@ -5,6 +5,8 @@
 [![Release](https://img.shields.io/github/v/release/wfong1399/crewix?style=flat-square)](https://github.com/wfong1399/crewix/releases)
 [![Downloads](https://img.shields.io/github/downloads/wfong1399/crewix/total?style=flat-square)](https://github.com/wfong1399/crewix/releases)
 [![License](https://img.shields.io/github/license/wfong1399/crewix?style=flat-square)](LICENSE)
+[![Issues](https://img.shields.io/github/issues/wfong1399/crewix?style=flat-square)](https://github.com/wfong1399/crewix/issues)
+[![Discussions](https://img.shields.io/github/discussions/wfong1399/crewix?style=flat-square)](https://github.com/wfong1399/crewix/discussions)
 
 [**↓ Download full ISO (3.6 GB) — fresh install**](https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso) · [**↑ Upgrade .run (10.5 MB) — existing install**](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc319/crewix-upgrade-1.0.0-rc319.run) · [Architecture](#architecture)
 
@@ -31,6 +33,16 @@ Checksums: https://downloads.crewix.dev/SHA256SUMS · Prefer manual download? Se
 - **Three memory layers**: conversation stream, distillation, and mid-term memory; Brainix can extend this to five layers.
 - **Multi-channel**: Telegram, WeCom (Enterprise WeChat), and WeChat are supported.
 - **One-step single-host install**: fresh install from ISO, or in-place upgrade with the `.run` package.
+
+## Why Crewix
+
+- **Own your stack:** runs on your own Linux host; memory and data stay local; local or cloud LLM endpoints.
+- **Small team, clear roles:** one supervisor coordinates up to three crew agents; each agent has its own identity, memory and five local ports.
+- **Private by design:** per-agent credential isolation; no hardcoded secrets; local-first storage.
+- **Install once, operate simply:** guided three-page setup, one Dashboard, `crewix-doctor` health checks.
+- **Grow when ready:** Free is single-host; Pro adds more agents and LAN multi-host; Brainix adds 5-layer memory on a GPU host.
+
+Read [Why Crewix Pro](docs/WHY_CREWIX_PRO.md) for the upgrade paths and [Technical specification](docs/TECHNICAL_SPEC.md) for the architecture details.
 
 ## Demo
 
@@ -129,5 +141,6 @@ This project is licensed under the **Apache License 2.0**; see [LICENSE](LICENSE
 - Download portal: https://downloads.crewix.dev/
 - GitHub Releases: https://github.com/wfong1399/crewix/releases
 - Documentation: [Illustrated installation guide](docs/INSTALLATION_GUIDE.md) · [Technical specification](docs/TECHNICAL_SPEC.md) · [Why Crewix Pro](docs/WHY_CREWIX_PRO.md) · [Quick start](docs/QUICKSTART.md) · [FAQ](docs/FAQ.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Support and security: [SUPPORT.md](SUPPORT.md) · [SECURITY.md](SECURITY.md)
 - Issues: https://github.com/wfong1399/crewix/issues · Discussions: https://github.com/wfong1399/crewix/discussions
