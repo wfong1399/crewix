@@ -9,7 +9,7 @@ For a fresh machine use the full installer ISO. For an existing Crewix installat
 A Linux / Ubuntu VM with 4 CPU and 4 GB RAM recommended; internet access for the LLM API and messaging channels; an OpenAI-compatible API key.
 
 **How do I verify the download?**
-Run `sha256sum -c SHA256SUMS` and check that every line reports `OK`.
+Run `sha256sum -c --ignore-missing SHA256SUMS` and check that every line reports `OK`.
 
 **How do I check the installation after setup?**
 Run `crewix-doctor --quiet`; expected result is `PASS` with zero FAIL lines.

@@ -3,7 +3,7 @@
 ## 1. Verify the download
 
 ```bash
-sha256sum -c SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
 ```
 
 Expected: the checksum line for `crewix-installer-1.0.0-rc319.iso` reports `OK`.
