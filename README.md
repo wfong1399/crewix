@@ -61,7 +61,7 @@ Cross-machine collaboration uses the A2A (Agent-to-Agent) protocol. Each agent i
 
 ```bash
 # Verify before installing
-sha256sum -c SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
 ```
 
 The ISO is larger than 2 GB, so it is hosted on the R2 download mirror (downloads.crewix.dev). GitHub hosts the smaller upgrade package and checksums. The `.run` file upgrades an existing Crewix host; fresh machines should start from the ISO.
