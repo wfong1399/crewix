@@ -1,3 +1,10 @@
+## 1.0.0-rc320 — 2026-12-21
+
+- Full-source QC P0 fixes: bootstrap env pass-through; SSH host-key checking; publish TRUST/GATE defaults; backlog_clear rc check; lane-health unit validation/list-form; recallsvc agent path validation; upgrade rollback SHA256 verification; supervisor sudoers role gate; send bare-path error mapping/--no-bb.
+- Agent User Guide English refinement: 32 chapters + appendices, 112-page PDF, 0 CJK, VERSION binding 1.0.0-rc320; included under `docs/agent_user_guide_20261220/` and release assets.
+- Upgrade pack: `crewix-upgrade-1.0.0-rc320.run` (SHA256 `5273a0bcc784563e8c86f96478fd1bdce6f1b98672150ee9b0cdee7b3748a38b`).
+- Upgrade `.run`: https://github.com/wfong1399/crewix/releases/tag/v1.0.0-rc320
+
 # Changelog
 
 All notable changes to Crewix Free release artifacts and documentation.
