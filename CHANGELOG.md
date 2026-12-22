@@ -1,3 +1,19 @@
+## 1.0.0-rc321 — 2026-12-22
+
+### Added
+- Background-8 (3+5) core: curated universal pool + relevant layers, local two-pool HTTP sidecar, opt-in runtime hook.
+- Upper memory sync: L4/L5 local-copy materializer and SSH push transport.
+
+### Fixed
+- rc321 staging fixes: memory.conf fail-loud doctor check; memd template preflight; Telegram getMe consecutive-failure threshold; model-use sync to crewix.yaml and per-agent unit; approval policy reload and merged defaults; outbound state-dir/inbox diagnostics; 3-hour distill baseline; numeric/None timestamp tolerance.
+
+### Changed
+- Agent User Guide updated: VERSION binding 1.0.0-rc321; 113-page PDF; zero CJK.
+
+### Downloads
+- Upgrade `.run`: https://github.com/wfong1399/crewix/releases/tag/v1.0.0-rc321
+- SHA256 `6d574967a99271b746010de6ab52e41f069014c6e4330ab1ae38a33126825a15`
+
 ## 1.0.0-rc320 — 2026-12-21
 
 - Full-source QC P0 fixes: bootstrap env pass-through; SSH host-key checking; publish TRUST/GATE defaults; backlog_clear rc check; lane-health unit validation/list-form; recallsvc agent path validation; upgrade rollback SHA256 verification; supervisor sudoers role gate; send bare-path error mapping/--no-bb.

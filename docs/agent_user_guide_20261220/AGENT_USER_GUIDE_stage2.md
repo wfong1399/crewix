@@ -4,7 +4,7 @@
 
 This chapter is for all agents at the start of every work session. Before following any operational instruction, verify that this guide matches the Crewix version running on the machine.
 
-> **VERSION binding: 1.0.0-rc320** — compare with `cat /opt/crewix/VERSION`. If they differ, this document is out of date: ask, do not follow it.
+> **VERSION binding: 1.0.0-rc321** — compare with `cat /opt/crewix/VERSION`. If they differ, this document is out of date: ask, do not follow it.
 
 Compare the two strings mechanically:
 
@@ -199,7 +199,7 @@ L0 manages the resident services. **Do not build a second set.**
 | `crewix-embed` | Semantic search |
 | `crewix-sched` | Scheduling |
 | `crewix-watch` | Monitoring |
-| `crewix-memd` | Memory queue; runs as `crewix-memd@<agent>`, one instance per agent on the machine (rc259). The old singleton `crewix-memd.service` is retired; inactive is normal. |
+| `crewix-memd` | Memory queue; runs as `crewix-memd@<agent>`, one instance per agent on the machine (rc259). The old singleton `crewix-memd.service` is retired; inactive is normal. `crewix-doctor` checks the memd unit template and per-agent `memory.conf`; upgrade checks the memd template before proceeding and refuses if that check fails unless `--force` is supplied. |
 | `crewix-console` | Web console |
 
 Other resident services include `crewix-agent` (the agent itself), `crewix-a2a` (A2A listener), `crewix-a2a-hook` (inbox to wake-up), `crewix-app` (app `:ask`), and `crewix-bb-agent` (the default pipe from the billboard to the agent inbox; see Ch18).
@@ -217,9 +217,10 @@ Use the product's own services for monitoring; do not install your own cron. See
 
 ## 3.3 Memory root: read the pointer
 
-`/opt/crewix/memory.conf` is the only authority for the memory root. Read its `root=` value; do not assume `<your home>/memory`.
+Check `root=` for the target agent in `/etc/crewix-<agent>/memory.conf` first. Also inspect `/opt/crewix/memory.conf` when diagnosing the installation; do not assume it describes every agent or that the root is `<your home>/memory`.
 
 ```bash
+cat /etc/crewix-<agent>/memory.conf
 cat /opt/crewix/memory.conf
 ```
 
@@ -575,6 +576,7 @@ Read this chapter when a setting "does not take effect." The four files below do
 | `~/.crewix/config.yaml` | `providers:`, models, and defaults | Agent owner | Runtime model routing. Provider and model settings belong here only. |
 | `/opt/crewix/models.yaml` | Retired; no longer shipped | - | None. Provider and model settings live in `~/.crewix/config.yaml` only. |
 | `/opt/crewix/memory.conf` | Memory `root=` pointer | Installer | The only authority for the memory root. Never assume `~/memory`. |
+| `/etc/crewix-<agent>/memory.conf` | Per-agent memory `root=` pointer | Installer | Per-agent memory root; takes precedence over the installation-wide file. Never assume `~/memory`. |
 
 ## Rules for checking a setting
 
@@ -588,7 +590,7 @@ Read this chapter when a setting "does not take effect." The four files below do
    ```
 
    `config: match` is the minimum bar after a model change; a real turn reply is the proof. See Ch6 for the change procedure and acceptance checks.
-4. **`memory.conf` is the only authority for the memory root.** Run `cat /opt/crewix/memory.conf` and read `root=`. Do not assume `<home>/memory`. On `.156`, the pointer was measured as `/home/tg/memory`, while an older example said `tg-new/memory`.
+4. **When diagnosing a memory-root mismatch**, identify the agent and verify the `root=` its memd instance uses; do not infer it from the installation-wide file alone. Read `/etc/crewix-<agent>/memory.conf` first. On `.156`, the pointer was measured as `/home/tg/memory`, while an older example said `tg-new/memory`.
 
 ## Related configuration
 
@@ -1174,7 +1176,7 @@ Every Crewix agent ships with the same baseline jobs. You do not create them, an
 | Baseline job | Schedule | What it does | Output |
 |---|---|---|---|
 | `daily-healthcheck` | `15 4 * * *` | `crewixctl doctor --quiet` self-check | One-line brief |
-| `daily-memory-distill` | `30 3 * * *` | `crewixctl memory once` (distilled, then midterm) | One-line brief |
+| `daily-memory-distill` | `30 */3 * * *` | `crewixctl memory once` (distilled, then midterm) | One-line brief |
 | `qc-sweep` | `0 */3 * * *` | `crewix-qc sweep --json` quality sweep (every 3 hours) | One-line brief |
 | `lane-health` | `*/5 * * * *` | `crewix-lane health --brief` (binary): unread, file-lane pending, deferred, and hook units | One line |
 
@@ -2251,7 +2253,7 @@ Agents inspect and repair themselves first. If an agent cannot repair itself, it
 | Ports | `<agent>.identity` / `crewix_ports` or registry `ports` |
 | Machine | Registry `machine` to SSH alias |
 
-**Never inline paths, port numbers or IPs.** `/opt/crewix/memory.conf` is the only authority for the memory root: read `root=` rather than assuming `<home>/memory`. See Ch4 for registry and port resolution.
+**Never inline paths, port numbers or IPs.** For the memory root, read `root=` from `/etc/crewix-<agent>/memory.conf` (per-agent) and use `/opt/crewix/memory.conf` only for installation diagnosis; do not assume `<home>/memory`. See Ch4 for registry and port resolution.
 
 ## 23.3 Agent self-inspection
 
@@ -3092,3 +3094,14 @@ Applies to anything written for the outside world (GitHub issues, Discussions, s
 9. When asking for a log, ask for the last 30-50 lines around the failure, not the whole file.
 
 Changelog for this section: `docs/AGENT_USER_GUIDE_CHANGELOG.md`.
+
+
+## Optional rc321 components and operational notes
+
+- **Background8 (optional):** rc321 includes a local 3+5 background selector (3 universal pool entries + 5 relevant entries), a stdlib HTTP sidecar (`/v1/recall`, `/v1/feedback`, `/v1/ingest/bundle`, `/v1/status`, `/v1/health`), a curated `packaging/background8/universal_pool.json`, and an opt-in plugin hook controlled by `CREWIX_BACKGROUND8_URL` (unset by default). Production vector index and fleet service rollout are deferred.
+- **Upper sync (optional):** `crewix_upper_sync.py` materializes L4 project / L5 bigpicture copies into the agent memory tree; `crewix_upper_push.py` pushes bundles over SSH. Real-fleet apply, L5 producer schedule, and pilot are deferred.
+- **Approval policy:** the approval plugin reloads policy when `approvals.json` modification time or size changes; defaults include `allow-agent-tts-stt` and `deny-scan-root`; the shipped delivery policy uses channel `telegram`.
+- **Model selection:** `crewixctl model use <profile>` synchronizes the selection in `crewix.yaml` and restarts the per-agent unit. If `model show` reports `config: mismatch`, rerun `model use` for the intended profile and check again.
+- **Healthcheck:** Telegram `getMe` applies a consecutive-failure threshold (default 3); a single transient failure prints WARN, not FAIL.
+- **Outbound job:** pass `--state-dir` for the target agent A2A home and verify the inbox path; missing inbox fails loud (`inbox_missing`).
+- **Memory daemon:** `crewix-doctor` checks the `crewix-memd@.service` template and per-agent `memory.conf`; upgrade refuses if the memd template is missing unless `--force` is supplied. Investigate before overriding.
