@@ -1,3 +1,8 @@
+## 1.0.0-rc323 — 2026-12-23
+
+### Changed
+- Fleet-wide open A2A: upgrade removes `CREWIX_HOOK_ALLOW_PEERS` allowlist drop-ins for every agent (no whitelist); anti-ping-pong remains mechanical (ack-only drop, per-thread ROUND_CAP=2, per-caller orphan bucket for unknown reply_to, caller required/auth-only).
+
 ## 1.0.0-rc322 — 2026-12-23 (rebuild: baseline synced)
 
 ### Fixed (rebuild)
