@@ -78,7 +78,7 @@ Cross-machine collaboration uses the A2A (Agent-to-Agent) protocol. Each agent i
 | Item | Use | Source | Size | SHA256 |
 |---|---|---|---|---|
 | Full installer ISO | **Fresh install** (recommended) | https://downloads.crewix.dev/crewix-installer-1.0.0-rc319.iso | 3,584,067,584 B | `1a19080ce0b6b424e785e5430463926651483280aa8e04c1293a6a31d23c7228` |
-| Upgrade `.run` | **Existing installation** only | [GitHub Release v1.0.0-rc322](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc322/crewix-upgrade-1.0.0-rc322.run) | 10,602,430 B | `3ec3eafe08307f9d7cac6d45b5b2613ff2b6f0046cff69ba7dd6fa57ddd4999c` |
+| Upgrade `.run` | **Existing installation** only | [GitHub Release v1.0.0-rc322](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc322/crewix-upgrade-1.0.0-rc322.run) | 10,602,496 B | `06ee3705372758a05baf13c39ae8bb13dd2157f5d0dd3fe6fc6ccbd1b3da45c0` |
 | Prebuilt VM image (qcow2) | Import into Proxmox / KVM / libvirt; boots to the setup wizard | https://downloads.crewix.dev/crewix-free-1.0.0-rc319.qcow2 | 3,320,578,048 B | `f6f458e1b3f2868dc797400c052284efad2ac5c8cea1d10c04645172ae7f308d` |
 | Checksums | Verify before install | https://downloads.crewix.dev/SHA256SUMS | — | — |
 
