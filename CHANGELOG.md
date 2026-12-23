@@ -1,3 +1,17 @@
+## 1.0.0-rc322 — 2026-12-23
+
+### Added
+- Background-8 3+5 v2: skip gate (trivial/cooldown), 2200-char budget, 350 chars/entry, layer caps, cross-pool dedupe, compact provenance format, inject flag.
+- Default-on policy: background8 sidecar install/enable for fresh install and upgrade; background8 ingest job; agent L5 producer job; Brain upper-memory-sync job + upper targets generator; memory-anchor builder + recall integration + job.
+- L0 P1: 79 remaining items fixed across listen/wake_retryd/local_registry/packs/bootstrap/install/channel/hook/bb/rules/app/lane-health/ledger/lamp/send/qr.
+
+### Fixed
+- Memory plugin sync_turn passes --source (raw write had silently stopped fleet-wide after gateway restart); fail-loud on rc/timeout; 30s append budget.
+- crewix-mem flush subcommand restored; crewixctl/doctor/profile manifest refreshed (file_versions auto-bless at build + publish gate).
+- outbound-dispose-queue resolves app port from identity (24020-24023) instead of hardcoded 8791.
+- upgrade now installs jobs.baseline and merges new jobs into every local agent; rollback removes newly added files.
+- discovery mdns multicast join + registry HTTP sha256 pin; brainix-migrate test isolation.
+
 ## 1.0.0-rc321 — 2026-12-22
 
 ### Added
