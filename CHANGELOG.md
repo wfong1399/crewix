@@ -1,4 +1,10 @@
-## 1.0.0-rc322 — 2026-12-23
+## 1.0.0-rc322 — 2026-12-23 (rebuild: baseline synced)
+
+### Fixed (rebuild)
+- jobs.baseline.json: supervisor-crew-health no longer calls `sudo -n` (sched runs with NoNewPrivileges=yes → rc=1 every 5 min on all 13 agents); script skips unreadable cross-crew hook.log and filters stale (>5 min) hook entries.
+- Pack ships native/crewix_upper_sync_runner.sh (referenced by Brain upper-memory-sync job); build gate guard test added (tests/test_jobs_baseline_no_sudo.py).
+
+## 1.0.0-rc322 — 2026-12-23 (original)
 
 ### Added
 - Background-8 3+5 v2: skip gate (trivial/cooldown), 2200-char budget, 350 chars/entry, layer caps, cross-pool dedupe, compact provenance format, inject flag.
