@@ -1,4 +1,4 @@
-## 1.0.0-rc323 — 2026-12-24 (rebuild cf0b23a4)
+## 1.0.0-rc323 — 2026-12-24 (rebuild fd0c362b)
 
 ### Changed
 - Fleet-wide open A2A: upgrade removes `CREWIX_HOOK_ALLOW_PEERS` allowlist drop-ins for every agent (no whitelist); anti-ping-pong remains mechanical (ack-only drop, per-thread ROUND_CAP=2, per-caller orphan bucket for unknown reply_to, caller required/auth-only) + tests/test_a2a_policy_pingpong.py.
@@ -10,10 +10,10 @@
 - build/publish gates: no-sudo jobs.baseline gate (build+publish); fleet_baseline_gate drift check; publish `--replace-sha` when matching sole trust line; CIFS cp fallback; DIST path; RULES_TOUCHED declaration; manifest includes native/crewix_upper_sync_runner.sh.
 - supervisor-check: no sudo in sched job, skip unreadable cross-crew hook.log, 5-minute timestamp window (old wake_rc=2 false alerts).
 - background8 setup derives service user from agent unit (brain33 runs User=brain).
-- config.json permission root cause (source fixed in repo, pending next build): crewix_accept.py restore no longer loses uid/gid; upgrade permission block uses shared group `crewix` so all agents on multi-agent hosts can read config.json (live fleet hotfixed 13/13 readable).
+- config.json permission root cause fixed (crewix_accept restore preserves uid/gid; upgrade uses shared group crewix); fleet hotfixed 13/13 readable: crewix_accept.py restore no longer loses uid/gid; upgrade permission block uses shared group `crewix` so all agents on multi-agent hosts can read config.json (live fleet hotfixed 13/13 readable).
 
 ### Known issues
-- config.json fix source is in repo but NOT in this cf0b23a4 binary; fleet currently hotfixed to `/etc/crewix/config.json` 0640 root:crewix.
+- none (config.json fix shipped in this rebuild).
 - rita/wendy/steve/sunny l5-producer backfill blocked "no distilled" (separate memory distill gap).
 
 ## 1.0.0-rc323 — 2026-12-23 (initial)
