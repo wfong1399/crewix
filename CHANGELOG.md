@@ -1,3 +1,17 @@
+## 1.0.0-rc324 — 2026-12-24
+
+### Added / Changed
+- Agent guide updated: new rc323–rc324 section (open A2A + anti-ping-pong, job baseline frequencies, l5 producer preset LLM + local distilled input, config permissions, watch cooldown identity, per-agent unit memory env).
+
+### Fixed
+- Per-agent `watch`/`sched`/`app` units now receive `CREWIX_MEMORY_ROOT` + `CREWIX_PATHS_FILE` (upgrade shape drop-ins); fixes multi-agent memd status pointing at primary agent root (alerts on alpha/rita/wendy/windy/duoduo/steve/sunny).
+- Watch alert cooldown keyed by stable check identity (`ext:<id>` / builtin prefix) instead of full dynamic alert message; legacy alert_last keys migrated; corrupt state guarded (GPT patch, Claude review PASS, 7 tests).
+- `agent-l5-producer`: reads local per-agent Crewix distilled (`<YYYY-MM-DD>.md`) with legacy NAS fallback, skips <300 B placeholder; fixes `no distilled` for rita/wendy/steve/sunny (real backfill verify=ok).
+- Carries rc323 fixes: config.json permissions (accept self-test preserves uid/gid; shared group `crewix` on multi-agent hosts), open A2A, anti-ping-pong orphan bucket/fail-closed, supervisor-check no-sudo + 5m window, baseline frequency reduction.
+
+### Known
+- rc324 published/deployed 2026-12-24; agent-local customisations (Mandy TTS endpoints, Mandy cron consolidation) remain local, not in pack.
+
 ## 1.0.0-rc323 — 2026-12-24 (rebuild fd0c362b)
 
 ### Changed
