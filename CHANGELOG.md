@@ -1,4 +1,22 @@
-## 1.0.0-rc323 — 2026-12-23
+## 1.0.0-rc323 — 2026-12-24 (rebuild cf0b23a4)
+
+### Changed
+- Fleet-wide open A2A: upgrade removes `CREWIX_HOOK_ALLOW_PEERS` allowlist drop-ins for every agent (no whitelist); anti-ping-pong remains mechanical (ack-only drop, per-thread ROUND_CAP=2, per-caller orphan bucket for unknown reply_to, caller required/auth-only) + tests/test_a2a_policy_pingpong.py.
+- `agent-l5-producer`: provider-agnostic — reads each agent `config.yaml` (`model.default`, `base_url`, `key_env`), no DeepSeek hardcode (alias only when base_url is api.deepseek.com); writes bigpicture to per-agent `memory/bigpicture` (writable, not NAS).
+- jobs.baseline.json frequencies lowered fleet-wide: daily-memory-distill 2/day (00:30,12:30); qc-sweep / crew-health / background8-ingest every 6h; l0-skill-renew Mon 05:05 (from 05:00).
+- Mandy local consolidation (agent-local): Hermes cron 58→21 (6 intake guards + demo watch merged to mandy-intake-all 5m; 2 sentinels → mandy151-sentinel 15m; disabled jobs removed; upload-notify 15m; reddit watch daily); sched supervisor-crew-health disabled; backups kept.
+
+### Fixed
+- build/publish gates: no-sudo jobs.baseline gate (build+publish); fleet_baseline_gate drift check; publish `--replace-sha` when matching sole trust line; CIFS cp fallback; DIST path; RULES_TOUCHED declaration; manifest includes native/crewix_upper_sync_runner.sh.
+- supervisor-check: no sudo in sched job, skip unreadable cross-crew hook.log, 5-minute timestamp window (old wake_rc=2 false alerts).
+- background8 setup derives service user from agent unit (brain33 runs User=brain).
+- config.json permission root cause (source fixed in repo, pending next build): crewix_accept.py restore no longer loses uid/gid; upgrade permission block uses shared group `crewix` so all agents on multi-agent hosts can read config.json (live fleet hotfixed 13/13 readable).
+
+### Known issues
+- config.json fix source is in repo but NOT in this cf0b23a4 binary; fleet currently hotfixed to `/etc/crewix/config.json` 0640 root:crewix.
+- rita/wendy/steve/sunny l5-producer backfill blocked "no distilled" (separate memory distill gap).
+
+## 1.0.0-rc323 — 2026-12-23 (initial)
 
 ### Changed
 - Fleet-wide open A2A: upgrade removes `CREWIX_HOOK_ALLOW_PEERS` allowlist drop-ins for every agent (no whitelist); anti-ping-pong remains mechanical (ack-only drop, per-thread ROUND_CAP=2, per-caller orphan bucket for unknown reply_to, caller required/auth-only).
