@@ -4,7 +4,7 @@
 
 This chapter is for all agents at the start of every work session. Before following any operational instruction, verify that this guide matches the Crewix version running on the machine.
 
-> **VERSION binding: 1.0.0-rc324** — compare with `cat /opt/crewix/VERSION`. If they differ, this document is out of date: ask, do not follow it.
+> **VERSION binding: 1.0.0-rc325** — compare with `cat /opt/crewix/VERSION`. If they differ, this document is out of date: ask, do not follow it.
 
 Compare the two strings mechanically:
 
@@ -3115,4 +3115,9 @@ Changelog for this section: `docs/AGENT_USER_GUIDE_CHANGELOG.md`.
 - **Config readability (rc323/rc324)**: on multi-agent hosts `/etc/crewix` is `0750 root:crewix` and `/etc/crewix/config.json` is `0640 root:crewix`; every agent must be in group `crewix`. `crewixctl accept` restores config ownership and group after its self-test. Do not rely on world-readable config.
 - **Watch cooldown identity (rc324)**: cooldown is keyed by stable check identity (`ext:<check-id>` or builtin check name), not the full dynamic alert string. Changing counters, PIDs or paths in an alert no longer bypasses cooldown. Recovery still resets state so recurrence alerts immediately.
 - **Per-agent service environment (rc324)**: `crewix-<agent>-watch`, `-sched` and `-app` units receive `CREWIX_MEMORY_ROOT` and `CREWIX_PATHS_FILE` from the agent's `paths.conf`. Use `crewix-mem status` with that environment rather than assuming a root path; on NAS-backed agents the root can be `/srv/agentnas/agents/<agent>/memory`.
+- **A2A hook coalescing + survey spool (rc325)**: unread text frames from the same caller are collected into one turn (`--coalesce-window` default 2s, `--coalesce-max` default 20); replies are sent once and every mid is marked seen/done. Frames whose text starts with strict first line `X-CREWIX-SURVEY: <id>` (no attachments) are appended to `<state_dir>/survey_spool.jsonl` with `SURVEY_SPOOLED` log and do not wake a turn.
+- **Cross-thread caller budget (rc325, opt-in)**: `CREWIX_HOOK_CALLER_BUDGET` (default 0 off) and `CREWIX_HOOK_CALLER_BUDGET_MIN` (default 15) limit a caller's wakeable frames across all threads in a sliding window; excess frames are held and logged `POLICY_CALLER_BUDGET`.
+- **Local notify outbox (rc325)**: `crewix-notify --channel local` resolves the agent's own `agent.state_dir` from `paths.conf` instead of hard-coding `/var/lib/crewix`.
+- **Modelcheck path (rc325)**: `crewix-modelcheck` finds `model_selection.json` under `/var/lib/crewix-<agent>`, config dir, STATE or CREWIX and prefers populated cells.
+- **Shipped changelog (rc325/Z1)**: `AGENT_USER_GUIDE_CHANGELOG.md` is English (no CJK on shipped surface).
 - **Agent-local customisations**: Mandy's TTS endpoints (`192.168.3.160:18090/18091`) and custom `watch.d` check output are agent-local files, not part of the upgrade pack; keep local backups when changing them.

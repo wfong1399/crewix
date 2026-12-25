@@ -1,3 +1,13 @@
+## 1.0.0-rc325 — 2026-12-25
+
+- A2A hook B+C: per-caller coalescing of unread text frames (window 2s, max 20) and survey spool (`X-CREWIX-SURVEY` first line, no turn); cross-thread caller budget opt-in (`POLICY_CALLER_BUDGET`).
+- `crewix-notify --channel local` resolves per-agent state dir from paths.conf (fixes multi-agent outbox Permission denied).
+- `crewix-modelcheck` finds model_selection under `/var/lib/crewix-<agent>`/config dir and prefers populated cells; fixes false RUNTIME WENT ELSEWHERE alerts.
+- Shipped changelog translated to English (Z1 clean); doc/guide binding rc325.
+- Carries memd root unify (installer+upgrade), watch restart on upgrade, sched history append lock, config permission/group fixes.
+- ISO: crewix-installer-1.0.0-rc325.iso 3,661,832,192 B sha256 c82f23f81650e149d711889bc912da3ab4a9727d21f178c996bfc7c5914f8f47
+- .run: 10,636,806 B sha256 2c8ba0339805526af2293dd1ddbcc0070b4b72e3a4be9b6f1fe4d2147a9313d9
+
 ## 1.0.0-rc324 — 2026-12-24
 
 ### Added / Changed
