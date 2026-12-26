@@ -1,3 +1,10 @@
+## 1.0.0-rc328 — 2026-12-26
+
+- `crewix-lane-warm`: send `Authorization: Bearer <LOCAL_LLM_API_KEY>` (read from `~/.crewix/keys.env`, falling back to env; keys.env wins so a long-running service's stale pre-rotation env key cannot shadow the current key). Gateway at .160:18083 turned LAN keyless off on 2026-12-25 08:00 HKT, so the hourly warm job was failing http=401 on every host since then; 401 now prints a fail-loud hint naming the keys file and whether a key was loaded.
+- Verified: brain slot0 `WARM ... http=200 bytes=639`; no-key negative still `FAIL ... http=401`; fleet 7 hosts upgraded to 1.0.0-rc328.
+- ISO: crewix-installer-1.0.0-rc328.iso 3,779,549,184 B sha256 9de3e8762c8d4fbfc06807904ee7c092d2a394a13e5c07acd30ef82a40b81ab3
+- .run: 10,679,500 B sha256 05612ad82ed8792988592eb508dc04de60f7f96ffd3605aebd06274e2ab17209
+
 ## 1.0.0-rc327 — 2026-12-26
 
 - Rebuilt from rc326 with remaining #2/#3 context/memory work:
