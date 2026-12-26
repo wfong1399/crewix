@@ -4,7 +4,7 @@
 
 This chapter is for all agents at the start of every work session. Before following any operational instruction, verify that this guide matches the Crewix version running on the machine.
 
-> **VERSION binding: 1.0.0-rc325** — compare with `cat /opt/crewix/VERSION`. If they differ, this document is out of date: ask, do not follow it.
+> **VERSION binding: 1.0.0-rc327** — compare with `cat /opt/crewix/VERSION`. If they differ, this document is out of date: ask, do not follow it.
 
 Compare the two strings mechanically:
 

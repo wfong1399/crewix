@@ -8,7 +8,7 @@
 [![Issues](https://img.shields.io/github/issues/wfong1399/crewix?style=flat-square)](https://github.com/wfong1399/crewix/issues)
 [![Discussions](https://img.shields.io/github/discussions/wfong1399/crewix?style=flat-square)](https://github.com/wfong1399/crewix/discussions)
 
-[**↓ Download full ISO (3.6 GB) — fresh install**](https://downloads.crewix.dev/crewix-installer-1.0.0-rc325.iso) · [**↑ Upgrade .run (10.5 MB) — existing install**](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc325/crewix-upgrade-1.0.0-rc325.run) · [Architecture](#architecture) · [Agent User Guide PDF](docs/agent_user_guide_20261220/crewix_agent_user_guide_stage2_en_20261220.pdf)
+[**↓ Download full ISO (3.6 GB) — fresh install**](https://downloads.crewix.dev/crewix-installer-1.0.0-rc327.iso) · [**↑ Upgrade .run (10.5 MB) — existing install**](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc327/crewix-upgrade-1.0.0-rc327.run) · [Architecture](#architecture) · [Agent User Guide PDF](docs/agent_user_guide_20261220/crewix_agent_user_guide_stage2_en_20261220.pdf)
 
 ⭐ **If Crewix is useful, star the repo — it helps other self-hosters find it.**
 
@@ -77,8 +77,8 @@ Cross-machine collaboration uses the A2A (Agent-to-Agent) protocol. Each agent i
 
 | Item | Use | Source | Size | SHA256 |
 |---|---|---|---|---|
-| Full installer ISO | **Fresh install** (recommended) | https://downloads.crewix.dev/crewix-installer-1.0.0-rc325.iso | 3,661,832,192 B | `c82f23f81650e149d711889bc912da3ab4a9727d21f178c996bfc7c5914f8f47` |
-| Upgrade `.run` | **Existing installation** only | [GitHub Release v1.0.0-rc325](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc325/crewix-upgrade-1.0.0-rc325.run) | 10,636,806 B | `2c8ba0339805526af2293dd1ddbcc0070b4b72e3a4be9b6f1fe4d2147a9313d9` |
+| Full installer ISO | **Fresh install** (recommended) | https://downloads.crewix.dev/crewix-installer-1.0.0-rc327.iso | 3,740,327,936 | `23a3e4a7519110764cb65fc2364bbd5a269a81beb70d50d93236b494140b8043` |
+| Upgrade `.run` | **Existing installation** only | [GitHub Release v1.0.0-rc327](https://github.com/wfong1399/crewix/releases/download/v1.0.0-rc327/crewix-upgrade-1.0.0-rc327.run) | 10,668,335 | `5fbe9b0368e33f125bb7a306757c1023b45281972b4097dffe6b435a30472779` |
 | Prebuilt VM image (qcow2) | Import into Proxmox / KVM / libvirt; boots to the setup wizard | https://downloads.crewix.dev/crewix-free-1.0.0-rc319.qcow2 | 3,320,578,048 B | `f6f458e1b3f2868dc797400c052284efad2ac5c8cea1d10c04645172ae7f308d` |
 | Checksums | Verify before install | https://downloads.crewix.dev/SHA256SUMS | — | — |
 
@@ -103,7 +103,7 @@ The ISO is larger than 2 GB, so it is hosted on the R2 download mirror (download
 **Existing installation (`.run`):**
 
 ```bash
-sudo sh crewix-upgrade-1.0.0-rc325.run
+sudo sh crewix-upgrade-1.0.0-rc327.run
 ```
 
 **Requirements:** Linux / Ubuntu VM, 4 CPU / 4 GB RAM recommended; internet access (LLM API and messaging channels); an OpenAI-compatible model API key.

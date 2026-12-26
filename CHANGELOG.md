@@ -1,3 +1,12 @@
+## 1.0.0-rc327 — 2026-12-26
+
+- Rebuilt from rc326 with remaining #2/#3 context/memory work:
+  - #2: tools table bootstrap (`build-tools-live` + 04:40 job), `crewix-context plan` missing-table fallback and budget breakdown, `--dry-run`/`--strict`; held-out tool top-k shadow eval (62 cases) and fixed-prefix/dynamic-tail budget split + core-coverage warning.
+  - #3: B1 recall URL fallback (background8 port) + unbound fix; B2 warning rc propagation + writable audit path + legacy memd-dup path; upper-targets brain33 `memory_root` repair; V2 manifest authority/content-window/hash-scope/valid-empty metadata; recall latency/duplicate benchmark tool.
+- Carries rc326 fixes: app loopback bind migration + watch unit enable on upgrade; supervisor-check per-agent identity ports; backlog_clear rc=0/jitter/HTTPError detail.
+- ISO: crewix-installer-1.0.0-rc327.iso 3,740,327,936 B sha256 23a3e4a7519110764cb65fc2364bbd5a269a81beb70d50d93236b494140b8043
+- .run: 10,668,335 B sha256 5fbe9b0368e33f125bb7a306757c1023b45281972b4097dffe6b435a30472779
+
 ## 1.0.0-rc325 — 2026-12-25
 
 - A2A hook B+C: per-caller coalescing of unread text frames (window 2s, max 20) and survey spool (`X-CREWIX-SURVEY` first line, no turn); cross-thread caller budget opt-in (`POLICY_CALLER_BUDGET`).
