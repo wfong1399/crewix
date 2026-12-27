@@ -1,3 +1,10 @@
+## 1.0.0-rc334 — 2026-12-27
+
+- Z1 fix found by the real rc333 11Q (12/12 agents Q9 non-PASS): 4 CJK lines in `AGENT_USER_GUIDE.md` (§7/§13 text added by rc331) replaced with English; shipped surface passes `crewix-rules` Z1 on all 7 hosts.
+- 11Q rerun after rc334: 132/132 PASS (Q9 12/12; windy Q6; mandy Q4–Q6; brain33 Q1 after its own SOUL Agent ID fix).
+- ISO: `crewix-installer-1.0.0-rc334.iso` 3,662,047,232 B sha256 `6194b861ee126e2d5aaee0b57438fa75d34bf6d208a8e53c7f820b0399d07b27`
+- .run: 10,639,131 B sha256 `eaf52683a635357d0fe5188f37d603f54f59f5d84459cf8f3563b928a8bf89e9`
+
 ## 1.0.0-rc333 — 2026-12-27
 
 - Design canon updated to the new A2A state: rulebook §6 **A5 No auto-reply** (`A2A_AUTO_REPLY=0` fleet default; reply explicitly with `crewix-send --to <caller> --reply-to <mid>`, one reply per frame, no receipt frame) and **A6** (replies inherit their thread root; `<=2` rounds per thread binds); rulebook pin, guide §13 / rc323 note, wake-guard contract v1 change record.
