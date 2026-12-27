@@ -1,3 +1,28 @@
+## 1.0.0-rc333 — 2026-12-27
+
+- Design canon updated to the new A2A state: rulebook §6 **A5 No auto-reply** (`A2A_AUTO_REPLY=0` fleet default; reply explicitly with `crewix-send --to <caller> --reply-to <mid>`, one reply per frame, no receipt frame) and **A6** (replies inherit their thread root; `<=2` rounds per thread binds); rulebook pin, guide §13 / rc323 note, wake-guard contract v1 change record.
+- `crewix-publish.sh`: new `--remote-dist` so the guard-install verification uses the target host's mount path when the local mirror uses another mount (`/mnt/agentNAS-rw` vs `/mnt/agentNAS`).
+- ISO: `crewix-installer-1.0.0-rc333.iso` 3,623,030,784 B sha256 `8bd0b1819f860899148dbdb10509e8fc373a84e5e7cda3cbe103f6c5e2f29471`
+- .run: 10,627,709 B sha256 `cdb61c95d825b670d9466a5acc738d5fc566e82f67dfa04ec2f6614173163850`
+
+## 1.0.0-rc332 — 2026-12-27
+
+- A2A thread-root inheritance for explicit `crewix-send` receipts: receipts also live in `/home/<agent>/.crewix/receipts` (full schema, `peer_message_id` = reply target); both locations are linked and the policy root walk falls back to the receipt. Fixes `explicit_linked=0` found in the rc331 live test.
+
+## 1.0.0-rc331 — 2026-12-27
+
+- **A2A ping-pong root fix.** The hook now honours `A2A_AUTO_REPLY` (fleet default `0`: no turn-end auto-send; logs `AUTO_REPLY_OFF`). Replies are recorded as children of the inbound frame (`p:<sent>` / `t:<root>`), the spool frame `reply_to` is read from `frame.params.message.metadata.reply_to`, and the wake prompt starts with `【A2A 訊息｜mid=…｜reply_to=…｜caller=…】` plus the explicit `crewix-send --reply-to <mid>` instruction. Guide §13 documents the change.
+- `crewix-supervisor-check`: one runner per host (falls back to the lowest-slot local agent when `/opt/crewix/supervisor` is absent).
+- Verified after the 2026-12-26 11Q fan-out (48 roots, 901 wakes / ≈US$11.4 fleet-wide): auto-reply off, thread-root cap binds, live round-trip ends without a new auto frame.
+
+## 1.0.0-rc330 — 2026-12-26
+
+- `crewix-supervisor-check` no longer treats the expected `POLICY_ROUND_CAP` receipt as an unhealthy issue.
+
+## 1.0.0-rc329 — 2026-12-26
+
+- Core context coverage, memd archive headers and the midterm-fresh gate.
+
 ## 1.0.0-rc328 — 2026-12-26
 
 - `crewix-lane-warm`: send `Authorization: Bearer <LOCAL_LLM_API_KEY>` (read from `~/.crewix/keys.env`, falling back to env; keys.env wins so a long-running service's stale pre-rotation env key cannot shadow the current key). Gateway at .160:18083 turned LAN keyless off on 2026-12-25 08:00 HKT, so the hourly warm job was failing http=401 on every host since then; 401 now prints a fail-loud hint naming the keys file and whether a key was loaded.
