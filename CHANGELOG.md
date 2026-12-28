@@ -1,3 +1,10 @@
+## 1.0.0-rc335 — 2026-12-28
+
+- Fix sched job `ctx-index-tools` (on pve/brain33: `FAIL build-tools-live: ModuleNotFoundError: No module named 'ruamel'`): `crewix-ctx-index build-tools-live` now re-execs under `/opt/crewix/agent-core/.venv/bin/python` before importing `model_tools` (system python3 on the fleet lacks ruamel).
+- Verified on pve: `built-tools agent=brain33 count=25 elapsed=1.8s`.
+- ISO: `crewix-installer-1.0.0-rc335.iso` 3,701,125,120 B sha256 `4da2ad4daabe8d4418c856b00294ee2ed42986b5012c58446220498594c8ebed`
+- .run: 10,651,325 B sha256 `ccd7c617c1f2ede5b9cdbb24670752672c9bd195dfb3eeda8cfa8591477a6e33`
+
 ## 1.0.0-rc334 — 2026-12-27
 
 - Z1 fix found by the real rc333 11Q (12/12 agents Q9 non-PASS): 4 CJK lines in `AGENT_USER_GUIDE.md` (§7/§13 text added by rc331) replaced with English; shipped surface passes `crewix-rules` Z1 on all 7 hosts.
